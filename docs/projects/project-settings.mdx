@@ -148,7 +148,7 @@ Open **Launch**, set the options below, and select **Update**.
 
 <ThemedImage
   className="docs-media-frame"
-  alt="Project Settings Launch tab with Windowed editor and Launch in terminal switches"
+  alt="Project Settings Launch tab showing Windowed editor, Launch in terminal, and Additional Godot arguments"
   sources={{
     light: '/img/screenshots/screen_projects_settings_launch_light.webp',
     dark: '/img/screenshots/screen_projects_settings_launch_dark.webp',
@@ -156,3 +156,14 @@ Open **Launch**, set the options below, and select **Update**.
 />
 
 These choices apply to this project when opened from the main window or system tray. See [Windowed Mode](./launch-godot-project-in-windowed-mode.md) and [Launch Godot in a Terminal](./launch-godot-in-terminal.mdx) for details.
+
+### Add Godot editor arguments {#godot-editor-arguments}
+
+1. In **Launch**, under **Additional Godot arguments**, select **Add argument**.
+2. Enter one option in **Option**. Type `-` to see suggestions, or enter a custom Godot option.
+3. If the option takes a value, enter it in **Value** or choose a suggested value. For example, enter `--language` as the option and `en` as its value.
+4. Use the arrow buttons to reorder rows. Turn off a row to keep it for later without applying it. Select **Update** to save.
+
+The **Inherited arguments** list shows enabled [default arguments](../settings/launcher-settings.mdx#editor-launch). Turn off an inherited option to skip it for this project, or select **Override** to copy it into **Additional Godot arguments** and edit it. The editor receives the remaining defaults first, followed by enabled project arguments in their listed order.
+
+If an argument stops the editor from opening, turn off its row and try again. Remove any option that Godot Launcher marks as managed or unsupported. The [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) describes the options available in Godot.

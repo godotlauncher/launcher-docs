@@ -28,7 +28,7 @@ Each project's editor copy or links are stored in a separate environment under `
 
 ## Enable editor links {#turn-on-symlink-support-in-godot-launcher}
 
-1. Open **Settings > Behavior** in Godot Launcher.
+1. Open **Settings > Behaviour** in Godot Launcher.
 2. Under **Editor symlinks**, select **Use symbolic links for Windows project editors**.
 3. Confirm with **Enable symlinks**. The preference saves automatically.
 

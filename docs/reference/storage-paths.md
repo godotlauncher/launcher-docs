@@ -104,7 +104,7 @@ The launcher stores the following information locally:
 - The project's last-opened history used for recent-project ordering and tray quick launch.
 - Pin state and pinned-project order.
 - Project tags and their assignments.
-- The project's **Launch in terminal** and **Windowed editor** choices.
+- The project's **Launch in terminal** and **Windowed editor** choices, additional Godot arguments, and which default arguments it skips.
 - Per-version imported-build selections.
 - The default `godot` terminal editor, named aliases, and automatic alias preference.
 

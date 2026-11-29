@@ -90,6 +90,8 @@ Godot Launcher stores these files in `<home>/.gd-launcher`:
 | `command-line-aliases.json` | Named terminal alias registrations and information used to recover interrupted command changes. |
 | `migrations.json` | Internal migration state. |
 
+Godot editor environment defaults are stored in `prefs.json`, and per-project values and skipped defaults are stored in `projects.json`. Environment values are plain text. Remove any sensitive values before sharing these files.
+
 ## Project folders
 
 Godot Launcher expects each imported or created project to have a `project.godot` file.

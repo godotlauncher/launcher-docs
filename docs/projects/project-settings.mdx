@@ -148,7 +148,7 @@ Open **Launch**, set the options below, and select **Update**.
 
 <ThemedImage
   className="docs-media-frame"
-  alt="Project Settings Launch tab showing Windowed editor, Launch in terminal, and Additional Godot arguments"
+  alt="Project Settings Launch tab showing Windowed editor and Launch in terminal"
   sources={{
     light: '/img/screenshots/screen_projects_settings_launch_light.webp',
     dark: '/img/screenshots/screen_projects_settings_launch_dark.webp',
@@ -159,7 +159,7 @@ These choices apply to this project when opened from the main window or system t
 
 ### Add Godot editor arguments {#godot-editor-arguments}
 
-1. In **Launch**, under **Additional Godot arguments**, select **Add argument**.
+1. In **Launch Arguments**, under **Additional Godot arguments**, select **Add argument**.
 2. Enter one option in **Option**. Type `-` to see suggestions, or enter a custom Godot option.
 3. If the option takes a value, enter it in **Value** or choose a suggested value. For example, enter `--language` as the option and `en` as its value.
 4. Use the arrow buttons to reorder rows. Turn off a row to keep it for later without applying it. Select **Update** to save.
@@ -167,3 +167,12 @@ These choices apply to this project when opened from the main window or system t
 The **Inherited arguments** list shows enabled [default arguments](../settings/launcher-settings.mdx#editor-launch). Turn off an inherited option to skip it for this project, or select **Override** to copy it into **Additional Godot arguments** and edit it. The editor receives the remaining defaults first, followed by enabled project arguments in their listed order.
 
 If an argument stops the editor from opening, turn off its row and try again. Remove any option that Godot Launcher marks as managed or unsupported. The [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) describes the options available in Godot.
+
+### Set Godot editor environment variables {#godot-editor-environment}
+
+1. Open **Environment Variables** and select **Add variable**.
+2. Enter the **Name** and **Value** separately. To override a default, enter the same variable name and leave the project row enabled.
+3. To skip a [global default](../settings/launcher-settings.mdx#environment-variables) for this project, turn it off under **Inherited variables**. If the variable already exists in the launch environment, Godot can still receive that value.
+4. Select **Update**. The changes apply the next time you open the project from Godot Launcher.
+
+If Godot restarts itself on macOS, close it and reopen the project through Godot Launcher to reapply the configured environment.

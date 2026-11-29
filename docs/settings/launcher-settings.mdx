@@ -24,7 +24,13 @@ and [manage project tags](../projects/project-tags.mdx#manage-shared-tags).
 
 ## Set default Godot editor arguments {#editor-launch}
 
-Open **Settings > Editor Launch** to set **Default Godot arguments**. Select **Add argument**, enter one Godot option and its value if it takes one, then select **Save**. Enabled defaults apply whenever you open a project in the Godot editor. Use [Project Settings > Launch](../projects/project-settings.mdx#godot-editor-arguments) to override or disable a default for one project.
+Open **Settings > Launch Arguments** to set **Default Godot arguments**. Select **Add argument**, enter one Godot option and its value if it takes one, then select **Save**. Enabled defaults apply whenever you open a project in the Godot editor. Use [Project Settings > Launch Arguments](../projects/project-settings.mdx#godot-editor-arguments) to override or disable a default for one project.
+
+## Set default Godot editor environment variables {#environment-variables}
+
+Open **Settings > Environment Variables**, select **Add variable**, and enter the **Name** and **Value** separately. For example, `DOTNET_ROOT` can point to the .NET installation used by the Godot .NET editor. Leave the row enabled and select **Save** to apply it to future editor launches. You can enter your own variable names. Values are passed as entered, and a blank value sets an empty string.
+
+Use [Project Settings > Environment Variables](../projects/project-settings.mdx#godot-editor-environment) to override or skip a default for one project. These settings are saved locally as plain text. Avoid storing passwords, tokens, or other secrets here.
 
 ## Choose where Godot editors are stored {#installs-tab}
 

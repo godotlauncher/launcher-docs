@@ -101,7 +101,7 @@ If a project is configured for Git but Godot Launcher cannot find Git, both the 
 
 <ThemedImage
   className="docs-media-frame"
-  alt="Project Settings Code Editor tab with Visual Studio Code selected and the Reset config action"
+  alt="Project Settings Code Editor tab showing the three Project Ports in Default mode"
   sources={{
     light: '/img/screenshots/screen_projects_settings_code_editor_light.webp',
     dark: '/img/screenshots/screen_projects_settings_code_editor_dark.webp',
@@ -109,6 +109,22 @@ If a project is configured for Git but Godot Launcher cannot find Git, both the 
 />
 
 Open **Code Editor** and choose **Visual Studio Code**, **VSCodium**, or **None**. Select **Update** to save. This choice applies only on this computer. Godot opens project scripts in the selected editor.
+
+### Set project ports {#project-ports}
+
+**Project Ports** controls the connections between Godot and Visual Studio Code or VSCodium. **GDScript LSP** provides code completion and diagnostics. **Debug Adapter** connects your code editor to the debugger. The **Remote game debugger** connects the running game to Godot.
+
+Open **Code Editor**, choose a **Mode** under **Project Ports**, and select **Update**. The mode applies the next time you launch the project from Godot Launcher.
+
+| Mode | Behaviour |
+| --- | --- |
+| **Default** | Follow Godot's language server and debugger settings. If your code editor's workspace settings conflict, you can choose **Launch Godot anyway** to open Godot without syncing those settings. |
+| **Automatic** | Assign separate available ports for GDScript LSP and the Debug Adapter. Keep Godot's remote game debugger port. |
+| **Custom** | Set all three ports. Choose a different whole number from `1` to `65535` for each port. Use a port other than `6008` for GDScript LSP because Godot Tools tries `6005` first. |
+
+If a Custom port is in use, open the project settings to choose another port or select **Launch anyway**. Code completion or debugging may be unavailable for that launch. If Godot Launcher asks you to close the project before changing its ports, close it in Godot and then select **Continue launch**.
+
+On Linux, projects that link to a Godot executable use **Default**.
 
 ### Restore the code editor setup {#reset-code-editor-configuration}
 

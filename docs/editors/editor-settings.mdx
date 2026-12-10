@@ -19,6 +19,8 @@ import ThemedImage from '@theme/ThemedImage';
 
 Godot Launcher keeps separate Godot editor settings for each project. Changes made for one project do not affect another.
 
+On Linux, older versions of the launcher could open a project with shared Godot preferences. The launcher repairs the editor link the next time you open an affected project. If the project has no settings file, it copies the most recent shared settings that its Godot version can use.
+
 The [default command-line Godot and named aliases](./install-editor.mdx#use-godot-from-a-terminal)
 use the selected installation's normal editor preferences. To use the separate
 preferences for a project, open it from Godot Launcher. The project's own

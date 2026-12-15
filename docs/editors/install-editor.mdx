@@ -222,14 +222,27 @@ This keeps the editor and the default `godot` command. Removing the editor also
 removes its named alias. Removing commands keeps the shared command directory
 and PATH setup for future use.
 
-If an alias reports that it needs recovery, resolve the reported file or editor
-installation problem, then reopen its settings to retry. An unfinished rename
-can reserve both names until recovery completes. If command files have been
-changed outside Godot Launcher, the launcher can refuse to change or remove
-them; do not replace unrelated files to force the operation.
-
 To create aliases automatically for new editors, see
 [Command line settings](../settings/command-line.mdx).
+
+### Recover a named alias
+
+In **Installs**, open the editor's **Settings > Command line** and check the
+message under **Named alias**.
+
+- If the command file is missing, restore it or forget the alias and create it again.
+- If the editor is unavailable, check its installation and reconnect any storage it uses.
+- If another file uses the command name, select **Show in folder** to inspect it.
+  Leave unrelated files in place and choose a different name when creating a new alias.
+- If access is denied, check the file and folder permissions.
+
+After resolving the problem, select **Retry**. An unfinished rename can reserve
+both names until recovery completes.
+
+To stop managing the command, select **Forget alias** and confirm. Godot Launcher
+removes only the saved registration. Any existing command file stays in place,
+so the command may still run and its name may remain in use. **Forget alias**
+is unavailable while access is denied or an operation is unfinished.
 
 ### Manage aliases for selected editors
 

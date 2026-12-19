@@ -13,11 +13,11 @@ tags:
 
 # Translate Godot Launcher {#translation-contribution-guide}
 
-Translate Godot Launcher by editing the JSON files in the [launcher repository](https://github.com/godotlauncher/launcher). You can also report wording problems without editing files.
+Godot Launcher stores translations as JSON files in the [launcher repository](https://github.com/godotlauncher/launcher). Each locale has its own directory under `locales/`.
 
-## Supported Languages Today
+## Supported languages {#supported-languages-today}
 
-Choose a language in **Settings > Appearance > Language**. The available options are:
+**Settings > Appearance > Language** lists the following options.
 
 - System (Auto-detect)
 - English (`en`)
@@ -73,27 +73,18 @@ For a new language, copy every JSON file from `locales/en/` into the locale fold
 
 ### 3. Translate the Values Only
 
-Keep the JSON keys as they are and translate the text on the right-hand side:
-
-Correct: the keys stay unchanged.
+Translate the string values and keep the keys and nesting intact. This excerpt from `locales/es/projects.json` shows the Spanish translations of the project list title and welcome heading.
 
 ```json
 {
   "title": "Proyectos",
-  "description": "Gestiona tus proyectos de Godot"
+  "emptyState": {
+    "welcome": {
+      "heading": "Añade o crea un proyecto"
+    }
+  }
 }
 ```
-
-Incorrect: the translated keys below would prevent the launcher from finding these strings.
-
-```json
-{
-  "titulo": "Proyectos",
-  "descripcion": "Gestiona tus proyectos de Godot"
-}
-```
-
-Use direct wording and consistent Godot terminology.
 
 ### 4. Register a New Locale
 
@@ -103,7 +94,7 @@ New locales require registration before they can be selected and tested:
 2. Add the locale code and its native language name to `LANGUAGE_OPTIONS` in `renderer/src/components/settings/language-select.component.tsx`.
 3. Add the matching `javascript-time-ago` locale import and a lowercase locale-code entry in `RELATIVE_TIME_LOCALES` in `renderer/src/i18n/relative-time.util.ts` so relative dates use the selected language.
 
-Registration is required before a new locale can be included in the launcher. If you cannot complete it, identify the remaining work in your pull request or issue.
+If registration is incomplete, list the outstanding changes in the pull request or issue.
 
 ## Preserve Variables and Formatting {#helpful-translation-tips}
 
@@ -134,6 +125,6 @@ Keep one language per pull request where possible. Check that every file contain
 
 If you cannot run the project locally, open a [GitHub issue](https://github.com/godotlauncher/launcher/issues/new/choose) titled "Translation: Language Name". Attach the translated JSON files and note any missing registration or testing so a maintainer can complete it.
 
-## Need Help?
+## Translation support {#need-help}
 
-Ask in your issue or pull request if you cannot find a string or need help testing. See the [contribution guide](../contributing.md) for the project guidelines.
+For questions about a specific string or test, use the relevant issue or pull request. The [contribution guide](../contributing.md) covers general project guidelines.

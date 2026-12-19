@@ -12,7 +12,7 @@ tags:
 
 # Contribute to Godot Launcher {#contributing}
 
-You can contribute code, documentation, translations, bug reports, or feature suggestions. Read the guidelines for the repository you want to change:
+Each Godot Launcher repository has its own contribution guidelines for code, documentation, bug reports and feature requests.
 
 - [Godot Launcher app](https://github.com/godotlauncher/launcher/blob/main/CONTRIBUTING.md)
 - [Website](https://github.com/godotlauncher/launcher-website/blob/main/CONTRIBUTING.md)
@@ -20,4 +20,4 @@ You can contribute code, documentation, translations, bug reports, or feature su
 
 AI-assisted contributions to the project follow the [AI-Assisted Contributions Policy](https://github.com/godotlauncher/launcher/blob/main/AI_POLICY.md). Contributors remain responsible for understanding, reviewing, adapting, testing, and maintaining everything they submit.
 
-For a first contribution, look for issues labelled `good first issue` in the relevant repository. To work on a language, follow the [translation guide](./contributing/translations.md). You can ask contribution questions in the [community Discord](./support/community.md).
+Issues labelled `good first issue` are suitable for a first contribution. See the [translation guide](./contributing/translations.md) for localisation or join the [community Discord](./support/community.md) to discuss a proposed change.

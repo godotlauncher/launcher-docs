@@ -16,9 +16,9 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Custom-Built Godot Editors
 
-Custom-built Godot editors let you use editor executables that are not part of the official release list. Use them for locally compiled Godot editors, team-distributed editors, or custom editor variants that your project depends on.
+Godot Launcher registers locally compiled or team-distributed builds using a manifest. The manifest identifies the build, its compatible Godot version and the executable for each platform.
 
-After a custom-built Godot editor is registered, Godot Launcher shows it in **Installs** with a **Custom** badge and lets you select it for projects like any other installed editor.
+Registered builds appear in **Installs** with a **Custom** badge.
 
 <ThemedImage
   className="docs-media-frame"
@@ -65,13 +65,13 @@ The editor appears in **Installs** with a **Custom** badge. You can also drop th
 
 ## Replace a registered custom-built Godot editor
 
-Use replacement when a custom editor has moved or its binary has changed while its manifest version stays the same.
+If the executable moves or changes without a change to the manifest version, replace the existing registration.
 
 1. Choose **Installs > Custom Editor > Select manifest file** and open the replacement manifest.
 2. Check the version in **Replace custom editor?**.
 3. Select **Replace**.
 
-The registered editor now uses the selected manifest. Replacement does not delete the editor files.
+Replacement updates the registration and preserves the original editor files.
 
 <ThemedImage
   className="docs-media-frame"
@@ -84,7 +84,7 @@ The registered editor now uses the selected manifest. Replacement does not delet
 
 ## Use a custom-built Godot editor for a project
 
-Registered custom-built Godot editors appear in the same project editor selector as official editor installs.
+The **Godot Editor** selector lists registered custom builds alongside official releases.
 
 <ThemedImage
   className="docs-media-frame"
@@ -105,7 +105,7 @@ In **Installs**, select the custom editor's **Remove Custom Editor** button, the
 
 To unregister several custom editors at once, use [multi-select in Installs](./install-editor.mdx#remove-several-editors). **Select all** includes custom editors; **Select unused editors** excludes them.
 
-If projects still reference the removed editor, they will show a missing editor state until you register the editor again or choose another compatible editor.
+Projects assigned to an unregistered build require either the original registration or another compatible editor before they can open.
 
 ## Troubleshooting
 

@@ -17,7 +17,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Godot Launcher Project Status Icons {#project-badges-and-tooltips}
 
-Godot Launcher shows each project's editor, tools, and launch options. **Cards** view uses labelled chips; **Compact** and **List** use smaller icons and version text. Hover or focus a status to read its description.
+In Godot Launcher, each project displays its assigned editors, enabled tools and launch options. **Cards** uses labelled badges, while **Compact** and **List** use icons and version numbers. Hover over a badge or focus it with the keyboard for a description.
 
 <ThemedImage
   className="docs-media-frame"
@@ -42,7 +42,7 @@ A warning beside the project name means the project itself needs attention. Hove
 
 ## Code editor
 
-The code editor status identifies the selected editor. Cards show its name and icon; Compact and List show its icon. Visual Studio Code and VSCodium have different icons.
+Cards show the selected code editor's name and icon. Compact and List show its icon.
 
 If the selected code editor is unavailable, a warning replaces its normal icon. You can still open the project in Godot, but scripts may not open in that code editor.
 
@@ -52,7 +52,7 @@ The **Git** status means the project uses Git version control. The repository ma
 
 ## Windowed mode
 
-The **Windowed** status means Godot Launcher will request windowed mode for the Godot editor when it opens the project.
+**Windowed** indicates that the launcher passes `--windowed` to the Godot editor.
 
 For warning and recovery steps, see [Troubleshooting](../troubleshooting.md#project-editor-selection).
 

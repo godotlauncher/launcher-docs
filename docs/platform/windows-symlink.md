@@ -34,7 +34,7 @@ Each project's editor copy or links are stored in a separate environment under `
 
 <ThemedImage
   className="docs-media-frame"
-  alt="Enable editor symlinks in the Behavior settings and confirm the change"
+  alt="Enabling editor symlinks in Settings > Behaviour and confirming the change"
   sources={{
     light: '/img/animations/windows-symlink/windows-symlink-anim_light.gif',
     dark: '/img/animations/windows-symlink/windows-symlink-anim_dark.gif',
@@ -79,7 +79,7 @@ The **Projects** list does not indicate whether an editor uses copies or links. 
 
 The command lists executable files with the reparse-point attribute, including symbolic links. A linked Godot executable appears with its target path. See Microsoft's [dir command reference](https://learn.microsoft.com/windows-server/administration/windows-commands/dir) for the listing options.
 
-If the executable appears with `dir *.exe` but not with `dir /a:l *.exe`, it is a copy. This may be an existing copy or the fallback after link creation failed. You can continue using it. If you want future editor changes to use links, check the [Windows permissions](#requirements-on-windows).
+An executable listed by `dir *.exe` but absent from `dir /a:l *.exe` is a copy. Existing copies and copies created after a failed link attempt are indistinguishable here. Check [Windows permissions](#requirements-on-windows) before changing or reinstalling the editor.
 
 ## Troubleshooting {#troubleshooting-godot-launcher-symlink-errors}
 

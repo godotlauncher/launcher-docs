@@ -12,17 +12,17 @@ tags:
 
 # Godot Launcher GitHub Permissions and Security {#how-github-connections-are-protected}
 
-Godot Launcher uses a GitHub App connection to import repositories and publish new projects. This page explains its permissions, credential storage, and the effects of disconnecting. For setup instructions, see [Connect GitHub to Godot Launcher](../settings/connections.mdx).
+Godot Launcher uses a GitHub App to import repositories and publish new projects. Access depends on the permissions granted to the app and the repositories selected for each installation. See [Connect GitHub to Godot Launcher](../settings/connections.mdx) for setup instructions.
 
 ## Sign-in protection
 
-GitHub sign-in opens in your normal web browser. You enter your GitHub password on GitHub, not in Godot Launcher.
+Sign-in takes place on GitHub in the default browser. The launcher does not request a GitHub password.
 
 Each sign-in attempt is tied to the launcher session that started it. The sign-in result expires after a short time and cannot be reused after a successful connection.
 
 :::warning Only approve sign-in requests you started
 
-Do not approve a GitHub App request that you did not start from Godot Launcher. Close the browser page and start a new connection from **Settings > Connections** when you are ready.
+If a request appears unexpectedly, close the browser page without approving it. Start a new connection from **Settings > Connections**.
 
 :::
 
@@ -54,7 +54,7 @@ When removing the last connection for a GitHub account, the confirmation offers 
 - **Disconnect this device** removes the local connection and its saved credentials. Authorisation on other devices remains active. Any copied tokens remain valid until they expire or are revoked.
 - **Revoke and disconnect** also revokes that GitHub account's authorisation for the Godot Launcher GitHub App. Other Godot Launcher devices using the account must reconnect. Select the revocation checkbox to enable this choice.
 
-To change repository access or uninstall the GitHub App, use **Manage repository access** to open its settings on GitHub. Uninstalling the App and revoking a user's authorisation affect different access: installation settings control repository access, while revocation removes that user's authorisation.
+**Manage repository access** opens the installation settings on GitHub. From there, change the repository selection or uninstall the GitHub App. Revoking a user's authorisation is separate from changing the installation's access to repositories.
 
 ## Limits
 

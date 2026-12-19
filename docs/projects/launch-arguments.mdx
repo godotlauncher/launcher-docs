@@ -1,0 +1,46 @@
+---
+title: Project Launch Arguments
+sidebar_label: Project Launch Arguments
+slug: /projects/launch-arguments
+description: "Add Godot editor options for one project and choose which defaults it inherits."
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+# Project Launch Arguments
+
+Godot Launcher passes [default arguments](../settings/launch-arguments.mdx) to the editor first, followed by project arguments in the order shown. An enabled project argument replaces all defaults for the same option, including its short form. For example, `-l fr` replaces `--language en`.
+
+In **Projects**, open the project's settings and select **Launch Arguments**.
+
+## Skip or override an inherited argument
+
+The **Inherited arguments** section appears when at least one default is enabled.
+
+- To omit an option, disable its switch.
+- To change its value, select **Override**. Edit the copy under **Additional Godot arguments**.
+
+Select **Update**. Changes take effect the next time the launcher opens the editor.
+
+<ThemedImage
+  className="docs-media-frame"
+  alt="Inherited --language argument with its Override button and switch above Additional Godot arguments"
+  sources={{
+    light: '/img/screenshots/screen_editor_arguments_project_light.webp',
+    dark: '/img/screenshots/screen_editor_arguments_project_dark.webp',
+  }}
+/>
+
+## Add a project argument
+
+1. Under **Additional Godot arguments**, select **Add argument**.
+2. Enter the **Option**, including the initial `-` or `--`. Enter the **Value** separately if the option requires one.
+3. Use the arrows to set the order, then select **Update**.
+
+If [Project Ports](../settings/project-ports.mdx) manages a port, omit the corresponding command-line option.
+
+## Restore an inherited argument
+
+Disable or remove every project argument for that option, then enable it under **Inherited arguments**. Select **Update**.
+
+If the editor fails to start after a change, disable the affected argument. Check the inherited value as well, since disabling an override can restore the default.

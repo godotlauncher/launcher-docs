@@ -32,17 +32,15 @@ Godot Launcher creates a project folder, prepares the selected tools, and adds t
 1. Open **Projects** and select **New Project**, or **Create project** from the empty welcome screen.
 2. Enter the project name and check **Project location**. Use the tag icon beside the name to [choose tags](./project-tags.mdx#choose-tags-before-adding-a-project) if needed.
 3. Choose the **Godot editor** and **Renderer**.
-4. Choose a code editor and whether to initialise Git, use Git LFS, or publish to GitHub. The sections below explain these choices.
-5. Leave **Edit now** enabled to open the project when it is ready.
-6. Select **Create Project**. If the editor needs downloading, select **Install and create project** instead. When publishing is enabled, these actions become **Create and publish to GitHub** or **Install, create and publish**.
-
-The project appears in **Projects** after creation. If **Edit now** is enabled, Godot opens it with the selected editor.
+4. Select a code editor and configure Git, Git LFS and GitHub publication as required.
+5. Enable **Edit now** to open the project immediately after creation.
+6. Select **Create Project** or **Install and create project** if the editor requires a download. With GitHub publication enabled, the corresponding actions are **Create and publish to GitHub** and **Install, create and publish**.
 
 ## Choose the project folder
 
 New projects use the parent folder set in **Settings > Projects > Project Location**. Edit **Project location** or use its browse button to choose a different parent folder for this project. Select **Use default location** to return to the saved setting.
 
-The folder preview shows the folder that will be created. For example, `My Next Awesome Game` uses `My-Next-Awesome-Game` as its folder name.
+The directory name derives from the project name. For example, `My Next Awesome Game` becomes `My-Next-Awesome-Game`. The preview shows the full path.
 
 The destination must be available and empty. If it already contains files, choose another location or [add the existing Godot project](./add-existing-project.mdx).
 
@@ -83,7 +81,7 @@ editor, cancellation stops their shared download too.
   }}
 />
 
-If installation fails, the project has not been created. Dismiss the alert to return to the form and try again. If project creation fails, review the error and the chosen folder before retrying. If only the editor launch fails, the created project remains in **Projects**; open it from there.
+An installation failure occurs before project creation. Dismiss the alert to return to the form. If creation itself fails, check the destination directory before retrying. If only the editor fails to start, open the existing entry in **Projects**.
 
 ## Choose a code editor
 
@@ -108,7 +106,7 @@ Enable **Use Git LFS** to configure tracking patterns for assets. Open the help 
 
 Git LFS setup applies to new repositories created by Godot Launcher. The patterns apply by file type, not file size; your Git hosting provider may charge for storage and downloads.
 
-Git needs a name and email for the first commit. The launcher uses your configured identity or asks you to choose one. If no complete identity is available, select **Add Git identity** or **Skip initial commit**. Skipping the commit leaves the new files uncommitted and prevents GitHub publication during creation.
+Git needs a name and email for the first commit. The launcher uses your configured identity or asks you to choose one. If no complete identity is available, select **Add Git identity**. If **Publish to GitHub** is off, you can instead select **Skip initial commit** and commit later.
 
 See [Using Git With Godot Launcher](../tools/using-git-with-godot-launcher.mdx) for identity choices, presets, and generated files.
 
@@ -120,9 +118,8 @@ Publishing creates a new private repository and pushes the initial `main` branch
 
 1. Enable **Initialize Git Repository**, then **Publish to GitHub**.
 2. If prompted, select **Connect GitHub** and complete the browser steps. Your project form remains available when you return.
-3. Choose the **Owner** and **Repository name**. The owner can be your connected personal account or an organisation.
-4. If **Name already in use** appears, choose another name. **Name looks available** is a preliminary check; GitHub confirms availability when creating the repository.
-5. Select **Create and publish to GitHub**, or **Install, create and publish** if the editor needs downloading.
+3. Choose the **Owner** and **Repository name**. The owner can be your connected personal account or an organisation. **Name looks available** is a preliminary check. GitHub confirms availability when creating the repository.
+4. Select **Create and publish to GitHub**, or **Install, create and publish** if the editor needs downloading.
 
 <ThemedImage
   className="docs-media-frame"

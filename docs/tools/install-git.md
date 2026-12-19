@@ -12,11 +12,9 @@ tags:
 
 # Install Git for Godot Launcher {#installing-git}
 
-Godot Launcher uses your Git installation to create and import repositories and show project Git status. Install Git separately, then rescan it in the launcher.
+Godot Launcher uses the system Git installation to create and import repositories and display repository status in **Projects**.
 
 ## Check whether Git is installed
-
-Open a terminal and run:
 
 ```bash
 git --version
@@ -26,17 +24,11 @@ If the command is not found, install Git from the [official Git downloads page](
 
 ## Rescan in Godot Launcher
 
-After installation:
+After installing Git, open **Settings > Tools** and select **Rescan Git**. If the status does not change to **Available**, see [Git troubleshooting](../troubleshooting.md#git).
 
-1. Open **Settings > Tools**.
-2. Select **Rescan Git** beside Git.
-3. Confirm that Git is marked **Available**.
+## Project repositories {#initialize-a-repository}
 
-## Set up a project repository {#initialize-a-repository}
-
-Once Git is **Available**, follow [Git setup for Godot projects](./using-git-with-godot-launcher.mdx). That guide explains how to create a repository for a new or existing project, choose a commit identity, and use Git LFS.
-
-If Git remains unavailable after a rescan, see [Troubleshooting](../troubleshooting.md#git).
+[Git setup for Godot projects](./using-git-with-godot-launcher.mdx) covers repository initialisation, commit identities and Git LFS.
 
 ## Related guides
 

@@ -13,16 +13,12 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Manage Godot Export Templates {#export-templates}
 
-Use Godot Launcher to download or import export templates and reuse them across projects. Open **Export Templates** in the sidebar to manage:
+Godot Launcher manages export templates by Godot version and edition. The **Export Templates** view lists two types of installation.
 
-- **Official** collections: choose which files to install for a Godot version and edition. Projects using **Official** share those files.
-- **Imported** builds: import a complete TPZ package, give it a name and select it for the projects that need it.
+- **Official** collections contain individual template files shared by projects using that version and edition.
+- **Imported** builds contain a complete TPZ package. A project can select a named build independently of other projects.
 
-:::info Installed files and platform coverage
-
-The totals include both Official collections and Imported builds. Platform badges are based on filenames; they do not guarantee that every template for that platform is installed. You can install only the Official files you need and add more later.
-
-:::
+The installation totals include both types. Platform badges indicate matching filenames. A badge can appear even if some templates for that platform are missing.
 
 <ThemedImage
   className="docs-media-frame"
@@ -37,7 +33,7 @@ The totals include both Official collections and Imported builds. Platform badge
 
 :::danger Removing Official files is permanent
 
-Saving a selection that removes installed files permanently deletes those files. Godot Launcher keeps no backup. Keep your own copy of any files you may need before removing them.
+**Save changes** permanently deletes any installed files marked for removal. The launcher does not create a backup. Copy any files required for later use before applying the changes.
 
 :::
 
@@ -45,11 +41,7 @@ Saving a selection that removes installed files permanently deletes those files.
 2. Select the template files you need. Review the files to add or remove.
 3. Choose **Save changes**. You can also open **Manage templates** on an existing collection to change its installed files.
 
-While selected files download, select **Cancel template download**, the X at the
-right-hand end of the progress bar, to stop the download. Installed files stay
-unchanged. Cancellation is unavailable once the launcher starts applying changes.
-To retry, choose **Download templates**, or **Manage templates** for an existing
-collection, and select the files again.
+**Cancel template download** stops the transfer without modifying installed templates. Cancellation is available until the launcher starts applying changes. To retry, open **Download templates** or **Manage templates** and reselect the files.
 
 <ThemedImage
   className="docs-media-frame"
@@ -60,9 +52,9 @@ collection, and select the files again.
   }}
 />
 
-If the server cannot provide individual files, choose **Download full package** to download and install the complete package for that version and edition. Existing installed files, including extra files, are retained. The drawer shows download and extraction progress. Use **Cancel** while it is available. A cancelled download leaves installed files unchanged.
+If individual files are unavailable, **Download full package** installs the complete package for the selected version and edition. The installer retains existing files, including additional templates.
 
-After cancellation, choose **Retry**. After a failure, follow the displayed recovery action: **Retry**, **Refresh file list**, or **Choose another version**.
+Select **Retry** to restart a cancelled full package download. If a download fails, the launcher may offer **Refresh file list** or **Choose another version** instead.
 
 Templates must match the project's Godot version and edition (Standard or .NET). For Godot's export presets and platform requirements, see [Exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html).
 
@@ -78,9 +70,9 @@ Adding or removing Official files affects every project using that collection, i
 2. Select the package and choose **Next**. Godot Launcher checks the package and shows its version, edition and file count. Expand **Package details** to review the platform badges and files.
 3. Enter a **Name**, such as `Cloud Build`, then choose **Save**.
 
-The named build appears in **Imported**. Choose **Open template folder** to view its files. The original TPZ archive stays where it is.
+The launcher copies the package contents into the **Imported** library and leaves the original TPZ archive intact. Select **Open template folder** to inspect the installed files.
 
-You can import several builds for the same Godot version and edition. Importing a build does not change any project's saved selection. [Select the build](#select-a-projects-build) for each project that needs it.
+Several builds can target the same version and edition. Importing a build does not change existing projects. [Select the build](#select-a-projects-build) separately for each project.
 
 <ThemedImage
   className="docs-media-frame"
@@ -110,17 +102,13 @@ Open **Project Settings > Export Templates** and choose an **Export template bui
 | **Official** | Uses the shared Official collection. This is the initial choice. |
 | A named imported build | Uses that build's files from shared storage. Only builds matching the project's Godot version and edition are available. |
 
-Choose **Update** to save. Orange indicators mark pending changes. Closing the drawer with unsaved changes offers to discard them or go back.
+Select **Update** to save the selection. The launcher records it locally for each Godot version and edition and excludes it from the project's `.godotlauncher` file.
 
-:::info Choices stay on this computer
-
-Build choices are saved on this computer for each Godot version and edition. They are not included in the project's portable `.godotlauncher` metadata. For custom Godot editors, manage export templates in Godot.
-
-:::
+For custom Godot editors, manage export templates in Godot.
 
 ### When a selected build is unavailable
 
-A build with missing files is marked **Unavailable** and cannot be selected. If it was already selected, its name stays visible with a warning. Godot Launcher does not silently switch the project to Official.
+A build with missing files is marked **Unavailable**. Projects already assigned to it retain the selection, but other projects cannot select it until the files are restored.
 
 Choose **Open Export Templates** and [replace the TPZ package](#rename-replace-or-delete-an-import) to restore its files. Alternatively, choose another matching build or **Official** in Project Settings, then choose **Update**. Download any missing Official templates before exporting.
 
@@ -139,14 +127,14 @@ Projects using official Godot editors automatically use shared templates when th
 
 | Choice | What happens |
 | --- | --- |
-| **Keep current templates** | Moves each local version folder to a named Imported build and keeps the project using its files. Shared Official files stay unchanged. |
-| **Share templates** | Adds missing files to the shared collection, keeps existing shared files, and connects the project to it. Local copies are then removed. |
-| **Use shared templates** | Connects the project to shared Official templates and removes its local files without copying them. You may need to download missing templates before exporting. |
-| **Decide later** | Leaves this version's local files and choice unchanged. Return to it from Export Templates when ready. |
+| **Keep current templates** | Moves the local files into a named imported build and assigns it to the project. The Official collection is unaffected. |
+| **Share templates** | Copies missing files into the Official collection, preserves existing shared files and removes the local copies. The project uses the shared collection. |
+| **Use shared templates** | Switches to the Official collection and deletes local files without copying them. Download any missing templates before exporting. |
+| **Decide later** | Defers migration for this version. Local files and selections remain unchanged. |
 
-:::danger Share and Use shared remove local files
+:::danger Permanent removal of local templates
 
-**Share templates** and **Use shared templates** permanently remove the listed local files without saving a separate copy. If a shared file has the same name but different contents, **Share templates** keeps the shared file and removes the local one. Keep your own copy before choosing either option if you may need those originals later.
+Both **Share templates** and **Use shared templates** delete the listed local files without a backup. If a local file differs from a shared file with the same name, **Share templates** retains the shared version. Back up any local modifications before selecting either option.
 
 :::
 
@@ -171,7 +159,7 @@ A folder's location or matching filenames do not prove that its files are offici
 
 :::
 
-Choose **Finish later** to close the wizard before starting a move. Your local files stay unchanged, and you can return from Export Templates.
+**Finish later** exits the wizard before the move begins. Resume the review from **Export Templates**.
 
 Use **View migration** to reopen progress or results after a window reload. **Try failed versions again** opens a new review for only the failed versions.
 
@@ -189,15 +177,15 @@ Use **Rename** to change a build's name and folder name. Saved project selection
 
 :::danger Replacement and deletion remove stored files
 
-A successful replacement permanently removes the previous package files. Deleting an imported build permanently removes its stored package. Godot Launcher keeps no backup. Keep the original TPZ archive or your own copy if you may need those files later.
+Replacing a build permanently deletes the previous package files. Deleting a build removes the installed package. The launcher creates no backup. Retain the original TPZ archive if the build may be needed again.
 
 :::
 
-Use **Replace TPZ** to replace the whole package. The replacement must have the same Godot version and edition. Projects using the build will use its replacement files.
+**Replace TPZ** requires a package for the same Godot version and edition. All projects assigned to the build use the replacement files.
 
-Use **Delete imported build** to remove a package. If no projects use or remember the build, confirm with **Delete imported build**.
+Select **Delete imported build** to remove a package. If no project references it, confirm the deletion.
 
-If projects use it now or remember it for another editor version, expand **Affected projects** to review the listed projects. Choose a matching replacement or **Official**, then choose **Switch and delete**. Only the affected version's saved choice changes.
+A project may reference the build for a different editor version. Expand **Affected projects** to review all references, select a compatible replacement or **Official**, then select **Switch and delete**. Only the selection for the affected version changes.
 
 ## Change the Godot export template location {#move-template-storage}
 
@@ -217,15 +205,15 @@ To move Godot export templates to another folder or drive, open **Settings > Exp
   }}
 />
 
-:::info Godot's default path stays the same
+:::info Default template path
 
-Godot's default template path continues to work after moving Official files. Open projects through Godot Launcher to use their saved template choices.
-
-Use **Move back to Godot's default location** to return relocated Official files. Changing the editor install location does not move template storage.
+A directory link preserves Godot's default template path after a move. Use **Move back to Godot's default location** to restore the original location. Changing the editor install directory does not move templates.
 
 :::
 
-Use **Cancel** while it is available. If a move is interrupted, follow the [recovery steps](#refresh-and-recover) before trying another move.
+Open projects through the launcher to apply their saved template selections.
+
+You can select **Cancel** until the **Updating connections** stage begins. If a move is interrupted, complete the [recovery steps](#refresh-and-recover) before starting another move.
 
 ## Refresh and recover
 

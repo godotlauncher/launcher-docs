@@ -11,77 +11,35 @@ tags:
 
 # Godot Launcher Settings
 
-Open **Settings** to configure Godot Launcher. Choose storage locations, change the appearance and behaviour, set up development tools and GitHub connections, or manage launcher updates.
+The **Settings** view contains the preferences and project defaults for Godot Launcher on this computer. Use [Project Settings](../projects/project-settings.mdx) to configure an individual project.
 
 ## Find a setting
 
-Type the name of a setting or a related term in **Search settings**. Select a result to jump directly to that setting. Press **Ctrl+K** on Windows or Linux, or **Cmd+K** on macOS, to focus search while Settings is open.
+Press **Ctrl+K** (**Cmd+K** on macOS) in **Settings** to focus **Search settings**. Search by name or keyword, then select a result to open the corresponding control.
 
-## Set up projects {#projects-tab}
+## Projects and Godot
 
-The **Projects** tab lets you choose the [default folder for new projects](./project-location.mdx)
-and [manage project tags](../projects/project-tags.mdx#manage-shared-tags).
+| Tab | Settings |
+| --- | --- |
+| <span id="projects-tab"></span>**Projects** | [Default project directory](./project-location.mdx) and [shared tags](../projects/project-tags.mdx#manage-shared-tags) |
+| <span id="editor-launch"></span>[**Launch Arguments**](./launch-arguments.mdx) | Default command-line options for the Godot editor |
+| <span id="environment-variables"></span>[**Environment Variables**](./environment-variables.mdx) | Environment variables inherited by the editor |
+| <span id="installs-tab"></span>[**Editor Installs**](./editor-installs-location.mdx) | Installation directory and cached list of Godot releases |
+| <span id="export-templates-tab"></span>[**Export Templates**](../editors/export-templates.mdx#move-template-storage) | Storage locations for official and imported templates |
 
-## Set default Godot editor arguments {#editor-launch}
+## Tools and connections
 
-Open **Settings > Launch Arguments** to set **Default Godot arguments**. Select **Add argument**, enter one Godot option and its value if it takes one, then select **Save**. Enabled defaults apply whenever you open a project in the Godot editor. Use [Project Settings > Launch Arguments](../projects/project-settings.mdx#godot-editor-arguments) to override or disable a default for one project.
+| Tab | Settings |
+| --- | --- |
+| <span id="code-editors-tab"></span>[**Code Editors**](./code-editors.mdx) | Visual Studio Code and VSCodium installations, script navigation and default editor for new projects |
+| <span id="tools-tab"></span>[**Tools**](./tools.mdx) | Git, Git LFS, commit identities and terminal selection |
+| <span id="connections-tab"></span>[**Connections**](./connections.mdx) | GitHub accounts, repository access and Linux credential storage |
+| <span id="command-line-tab"></span>[**Command Line**](./command-line.mdx) | Automatic terminal aliases for Godot installations |
 
-## Set default Godot editor environment variables {#environment-variables}
+## Godot Launcher preferences
 
-Open **Settings > Environment Variables**, select **Add variable**, and enter the **Name** and **Value** separately. For example, `DOTNET_ROOT` can point to the .NET installation used by the Godot .NET editor. Leave the row enabled and select **Save** to apply it to future editor launches. You can enter your own variable names. Values are passed as entered, and a blank value sets an empty string.
-
-Use [Project Settings > Environment Variables](../projects/project-settings.mdx#godot-editor-environment) to override or skip a default for one project. These settings are saved locally as plain text. Avoid storing passwords, tokens, or other secrets here.
-
-## Choose where Godot editors are stored {#installs-tab}
-
-The **Editor Installs** tab controls where downloaded Godot editors are stored and lets you refresh the release list.
-
-[Godot Editor Install Location](./editor-installs-location.mdx)
-
-## Set up terminal commands {#command-line-tab}
-
-The **Command Line** tab controls automatic named aliases for Godot editors. It also shows the planned Godot Launcher CLI, which is not available yet.
-
-[Command line settings](./command-line.mdx)
-
-## Choose where export templates are stored {#export-templates-tab}
-
-The **Export Templates** tab shows the storage locations for official and imported custom templates. Use it to move template storage and review the required disk space. These locations are separate from the editor install location.
-
-[Move template storage](../editors/export-templates.mdx#move-template-storage)
-
-## Change appearance and language {#appearance-tab}
-
-The **Appearance** tab controls the launcher theme and interface language. These settings affect Godot Launcher only; they do not change the language of the Godot editor.
-
-[Appearance and Language Settings](./appearance-language.mdx)
-
-## Change launcher behaviour {#behavior-tab}
-
-The **Behaviour** tab controls confirmation prompts, window closing, what happens after opening a project, automatic startup, and optional editor symlinks on Windows.
-
-[Behaviour Settings](./behavior.mdx)
-
-## Set up code editors {#code-editors-tab}
-
-The **Code Editors** tab finds Visual Studio Code and VSCodium. Use it to choose which editors projects can use, set the default for new projects, rescan an installation, or choose an editor's location.
-
-[Code Editor Settings](./code-editors.mdx)
-
-## Manage connections {#connections-tab}
-
-The **Connections** tab manages GitHub connections and repository access. Connect an account to import accessible repositories, including private ones, or publish a new project to GitHub. Public Git repository imports do not require a connection.
-
-[Connections](./connections.mdx)
-
-## Set up development tools {#tools-tab}
-
-The **Tools** tab manages Git, Git LFS, and terminal detection. Use it to rescan installed tools, configure a terminal, and manage your Git identity or a preset for new repositories.
-
-[Development Tools](./tools.mdx)
-
-## Manage launcher updates {#updates-tab}
-
-The **Updates** tab controls background update checks, beta updates, manual checks, skipped versions, and update installation prompts.
-
-[Manage Godot Launcher Updates](../updates/manage-launcher-updates.mdx)
+| Tab | Settings |
+| --- | --- |
+| <span id="appearance-tab"></span>[**Appearance**](./appearance-language.mdx) | Interface theme and language |
+| <span id="behavior-tab"></span>[**Behaviour**](./behavior.mdx) | Startup, window and tray behaviour, project launch and removal, and Windows editor links |
+| <span id="updates-tab"></span>[**Updates**](../updates/manage-launcher-updates.mdx) | Background checks, beta releases, skipped versions and installation |

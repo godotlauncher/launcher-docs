@@ -61,6 +61,9 @@ export default {
         },
         "projects/duplicate-project",
         "projects/project-settings",
+        "projects/launch-arguments",
+        "projects/environment-variables",
+        "settings/project-ports",
         "projects/launch-godot-project-in-windowed-mode",
         "projects/launch-godot-in-terminal",
       ],
@@ -84,6 +87,8 @@ export default {
       collapsed: false,
       items: [
         "settings/launcher-settings",
+        "settings/launch-arguments",
+        "settings/environment-variables",
         "settings/project-location",
         "settings/editor-installs-location",
         "settings/command-line",

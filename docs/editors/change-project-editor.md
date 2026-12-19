@@ -18,9 +18,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Change a Project's Godot Version {#change-project-editor-version}
 
-Each project in Godot Launcher can use a different Godot editor. Change it when a project needs
-another installed or registered release, a downloadable compatible official
-release, a .NET build, or a custom build.
+Godot Launcher records the editor version and edition separately for each project. A project can use an installed release, a compatible official download or a registered custom build.
 
 <ThemedImage
   className="docs-media-frame"
@@ -33,23 +31,23 @@ release, a .NET build, or a custom build.
 
 ## Choose another Godot editor
 
-:::warning Editor changes must stay within the same major version
-Godot Launcher supports changing a project's editor within its current Godot major version. Check project compatibility before opening it with another release. To migrate a Godot 3 project to Godot 4, follow the [official Godot upgrading guide](https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.html); changing the editor in Godot Launcher does not perform this migration.
+:::warning Major version compatibility
+
+The replacement editor must belong to the same Godot major version. Check project compatibility before switching releases. Migrating a Godot 3 project to Godot 4 requires the steps in the [official Godot upgrading guide](https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.html).
+
 :::
 
-1. Open the **Projects** view.
-2. Select **Project settings** on the project card.
-3. Stay on the **Project** tab.
-4. Choose an installed version from **Godot Editor**, or select **Browse releases** to choose a compatible official editor to download. Choose an editor from the project's current Godot major version.
-5. Select **Update**, or **Install and save** for an editor that is not yet installed.
+1. In **Projects**, open **Project settings** for the project.
+2. On the **Project** tab, choose an installed version under **Godot Editor** or select **Browse releases** for official downloads.
+3. Select **Update** for an installed version or **Install and save** for a download.
 
 In **Browse releases**, select **Reload Release List** beside the release filters to check for new versions without changing your selection.
 
-The project uses the selected editor the next time you open it. Its folder and `project.godot` file do not move.
+The selection takes effect on the next launch.
 
-**Install and save** saves the editor choice and closes Project Settings while the download continues. You can reopen [Project Settings](../projects/project-settings.mdx) during the download.
+**Install and save** closes [Project Settings](../projects/project-settings.mdx) and starts a background download. Changing the selection during the download takes precedence over the original choice.
 
-If installation fails, use **Install required editor** on the project to retry, or choose an installed editor. The saved choice stays in place after a failure, and a completed download does not overwrite a later choice.
+If installation fails, the project still requires the selected version. Select **Install required editor** to retry or choose an installed version.
 
 ## Use an official or custom build
 
@@ -57,11 +55,9 @@ Official releases and registered custom builds appear together in **Godot Editor
 
 See [Custom-Built Godot Editors](./custom-editors.mdx) to register or replace one.
 
-## Keep the code editor working
+## Code editor integration {#keep-the-code-editor-working}
 
-Changing the Godot editor does not change the project's Visual Studio Code or VSCodium choice.
-
-If the project uses either editor and it is available, the launcher updates its project setup for the new Godot version. This includes supported build and debug setup when you choose a .NET editor.
+Changing Godot versions preserves the project's Visual Studio Code or VSCodium selection. If the code editor is available, the launcher updates the workspace for the new Godot version, including the build and debug configurations for .NET projects.
 
 To choose another code editor, open [Project Settings > Code Editor](../projects/project-settings.mdx#code-editor).
 

@@ -11,17 +11,11 @@ tags:
 
 # Custom Editor Manifest Format
 
-Godot Launcher registers custom-built Godot editors from a `godotlauncher-editor-manifest.json` file.
-
-To create a manifest in the launcher, open **Installs > Custom Editor > Create custom editor manifest**. Use this reference to inspect or generate the file yourself.
-
-For the canonical machine-readable definition, see the [v1 engine manifest JSON schema](https://github.com/godotlauncher/launcher/blob/main/schemas/v1/engine-manifest.json).
+Godot Launcher uses a JSON manifest to identify a custom build and locate its executables on each platform. The [v1 engine manifest JSON schema](https://github.com/godotlauncher/launcher/blob/main/schemas/v1/engine-manifest.json) defines the format.
 
 ## File name
 
-```text
-godotlauncher-editor-manifest.json
-```
+Save the manifest as `godotlauncher-editor-manifest.json`. To generate it from an installed build, select **Installs > Custom Editor > Create custom editor manifest**.
 
 ## Required fields
 

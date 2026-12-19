@@ -15,9 +15,9 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Import a Godot Project from Git {#import-a-git-repository}
 
-Godot Launcher clones a repository onto your computer, then finds the Godot projects inside it. You choose which projects to add and the editors they use.
+Godot Launcher clones a Git repository, then scans the working directory for Godot projects. A single repository can contain several projects, each with its own editor selection.
 
-To start, make sure Git is available in **Settings > Tools**. Use a public HTTPS clone URL, or connect GitHub to choose a repository you have access to, including private repositories.
+Git must be **Available** in **Settings > Tools**. Use an HTTPS URL for a public repository or a GitHub connection for repositories that require authentication.
 
 ## Clone a public repository
 
@@ -61,9 +61,9 @@ If a repository is missing, select **Manage accounts and access** above the list
 
 ## Choose the clone destination
 
-1. Check the full destination path. Edit or browse for a different parent folder if needed. The repository name remains the final folder name, and the destination must not already exist.
-2. Select **Clone repository**.
-3. Wait for cloning to finish. You can cancel while the current stage allows it.
+Choose a parent directory and select **Clone repository**. The launcher creates missing parent directories and uses the repository name as the final directory name. The destination itself must not already exist.
+
+To stop an active clone, select **Cancel import**.
 
 <ThemedImage
   className="docs-media-frame"
@@ -74,7 +74,7 @@ If a repository is missing, select **Manage accounts and access** above the list
   }}
 />
 
-If cloning fails before the destination is created, check the error and retry. If cloning has finished but a later stage fails, the repository stays on disk; see [Recover a retained clone](#recover-a-retained-clone).
+If cloning fails or is cancelled, the launcher removes any empty parent directories it created. A failure after cloning can leave the repository on disk. See [Recover a retained clone](#recover-a-retained-clone).
 
 ## Set the commit identity
 
@@ -84,7 +84,7 @@ If saving an identity fails, the clone is kept and import can continue with a wa
 
 ## Initialise public submodules
 
-A repository can use Git submodules to include files from other repositories. If submodules are detected, choose:
+For repositories with Git submodules, the launcher offers two import options.
 
 - **Initialise submodules** to download supported submodules, including nested ones, before reviewing projects.
 - **Continue without submodules** to use the files already present. Projects or dependencies inside uninitialised submodules may be missing.
@@ -104,17 +104,17 @@ Only anonymous public submodules with absolute HTTPS URLs are supported, includi
 
 :::
 
-If initialisation fails, the partially initialised clone is kept. Use the offered recovery action to retry or continue without the remaining submodules. If you cancel, you can open or keep the clone, or remove it as described below.
+If initialisation fails, retry the operation or continue with the submodules already initialised. Cancelling at this stage preserves the [local clone](#recover-a-retained-clone).
 
 ## Choose Godot projects and editors
 
 1. Review the discovered projects. Clear the selection for any project you do not want to add.
-2. Check each name and editor choice. Rename entries with conflicting names, and skip folders already registered in the launcher. Renaming an entry does not rename its Godot project or folder.
-3. Choose an installed or downloadable Godot editor for each project, or **Add With Missing Editor** to add it before its editor is available.
-4. Choose a code editor if needed. The available choices include automatic detection, **None**, and configured code editors.
+2. Rename entries with conflicting names and skip folders already registered in the launcher.
+3. Choose an installed or downloadable [Godot editor](./add-existing-project.mdx#choose-the-godot-editor) for each project. To keep a missing version without installing it now, select **Add With Missing Editor**.
+4. Keep [**Automatic detection**](./add-existing-project.mdx#choose-the-code-editor), choose a code editor, or select **None**.
 5. Optionally choose tags with each project's tag icon, or use **Tag selected** above the list to tag the checked projects together. See [Choose tags before adding a project](./project-tags.mdx#choose-tags-before-adding-a-project).
 6. Leave **Download missing editors** checked to start the selected editor downloads. Clear it to add projects without downloading any editors; installed editors are still used.
-7. Select **Add selected projects**, which also shows the number selected.
+7. Select **Add selected projects**.
 
 <ThemedImage
   className="docs-media-frame"
@@ -125,17 +125,17 @@ If initialisation fails, the partially initialised clone is kept. Use the offere
   }}
 />
 
-For projects without a saved editor choice, the launcher recommends a matching stable release. Projects with a `.godotlauncher` file keep their saved editor unless you choose another. See [Add an Existing Godot Project](./add-existing-project.mdx#choose-the-godot-editor) for editor choices.
+The launcher saves each project's display name and selected Godot editor in `.godotlauncher` in the clone. The name in `project.godot` and the folder name stay the same.
 
-The projects appear in **Projects**. With **Download missing editors** checked, selected editor downloads continue in the background; follow their progress in **Installs**. A project becomes available when its editor is ready.
+With **Download missing editors** enabled, editor downloads continue in the background. Track progress in **Installs**. **Cancel editor download** is available until extraction starts.
 
-If an editor download fails or is cancelled, the project and its selected editor stay saved. Use **Cancel editor download** beside the project's spinner or in **Installs** to stop it before extraction. Select **Install required editor** on the affected project to retry, or see [editor selection troubleshooting](../troubleshooting.md#project-editor-selection).
+Failed or cancelled downloads preserve the project entry and editor selection. Select **Install required editor** to retry or see [editor selection troubleshooting](../troubleshooting.md#project-editor-selection).
 
-The import result lists added, renamed, skipped, and failed projects. Successfully added projects stay added. Select **Review and retry** to return the failed projects to review.
+The import summary lists added, renamed, skipped and failed projects. **Review and retry** reopens the full list with only the failed projects selected.
 
 ## Recover a retained clone
 
-The cloned repository stays at the displayed location if discovery fails, no valid Godot project is found, or you close project review. You can open the folder and [add its projects from this computer](./add-existing-project.mdx) later.
+The launcher retains the cloned repository if discovery fails, the scan finds no valid project or the review closes before import. To resume, [add the projects from the local directory](./add-existing-project.mdx).
 
 <ThemedImage
   className="docs-media-frame"
@@ -152,10 +152,8 @@ The cloned repository stays at the displayed location if discovery fails, no val
 
 :::
 
-- **Open clone folder** opens the repository location.
-- **Close** keeps the repository at that location.
-- **Delete clone and close** removes it. This action is available only when no project from the clone was added successfully.
+**Delete clone and close** is available only if you added no projects from the clone. It also removes any empty parent directories created for the import.
 
-If even one project was added, the launcher keeps the clone because that project uses its files. If deletion fails, open the clone location and check which files remain before trying again.
+If deletion fails, select **Open clone folder** to check which files remain before trying again.
 
 See [repository import troubleshooting](../troubleshooting.md#repository-import) for destination, discovery, and connection problems, or [How GitHub Connections Are Protected](../connections/github-connection-security.mdx) for credential details.

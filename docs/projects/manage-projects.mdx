@@ -15,7 +15,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Manage Godot Projects {#manage-projects}
 
-Use the **Projects** view in Godot Launcher to find and open projects or change how they are organised.
+The **Projects** view in Godot Launcher lists projects registered on this computer. Search and tag filters apply across all project groups.
 
 <ThemedImage
   className="docs-media-frame"
@@ -61,18 +61,13 @@ to copy its location. Compact and Cards keep the copy control beside the path.
   }}
 />
 
-## Start with an empty Projects view
+## Adding the first project {#start-with-an-empty-projects-view}
 
-When there are no projects, **Add or create a project** fills the Projects view. Choose one of the six tiles:
+With no registered projects, **Add or create a project** offers the following options.
 
-- **Create project** chooses an editor and starts a new project, even before an editor is installed.
-- **From Godot Project Manager** reviews projects already registered with Godot.
-- **Scan a folder** finds projects in a folder and its subfolders.
-- **Choose a project file** adds a single `project.godot` file.
-- **From GitHub** browses your connected repositories.
-- **From public Git URL** clones a public repository.
-
-See [Add an Existing Godot Project](./add-existing-project.mdx) for local imports, or [Import a Godot Project from Git](./import-repository.mdx) for repositories. When Git is unavailable, the Git tiles are disabled with an explanation; local import remains available.
+- **Create project** starts a new project and can download a Godot editor during creation.
+- **From Godot Project Manager**, **Scan a folder** and **Choose a project file** [add local projects](./add-existing-project.mdx).
+- **From GitHub** and **From public Git URL** [clone a repository](./import-repository.mdx). Both require Git.
 
 The project header and list controls appear after a project is added. Removing the final project returns to these tiles.
 
@@ -104,22 +99,11 @@ text search. See [Project Tags](./project-tags.mdx) to add or manage tags.
 
 ## Select several projects
 
-Use multi-select to organise several projects without opening them. It works in
-**Cards**, **Compact**, and **List** views.
+1. Select **Enable multi-select** beside **View options**.
+2. Select individual projects or use a group checkbox to select all visible projects in **Pinned**, **New** or **Recents**.
+3. Open **Actions**. The count beside each action indicates how many projects it affects. Actions with no eligible projects are disabled.
 
-1. Select **Enable multi-select**, the checklist icon beside **View options**.
-2. Select the checkbox beside each project you want to change. The toolbar shows the selected count.
-3. Open **Actions** and choose an action. The number beside each action shows how many selected projects it will change; actions with no eligible projects are disabled.
-
-The checkbox beside **Pinned**, **New**, or **Recents** selects all currently
-shown projects in that group. A mixed checkbox means only some are selected;
-select it to select the rest. Clear a checked group checkbox to deselect that
-group without changing other groups.
-
-In **Actions**, **Select all shown** selects every project matching your current
-search and tag filters. **Select New shown** selects shown projects eligible for
-**Mark as not new**. **Clear selection** deselects everything while keeping
-multi-select enabled. Select **Disable multi-select** to leave this mode.
+**Select all shown** includes every project matching the current search and tag filters. **Select New shown** limits the selection to projects eligible for **Mark as not new**. **Clear selection** retains multi-select mode. **Disable multi-select** exits it.
 
 <ThemedImage
   className="docs-media-frame"
@@ -132,46 +116,29 @@ multi-select enabled. Select **Disable multi-select** to leave this mode.
 
 Switching views, changing the group order, or moving projects between groups
 preserves selection. Changing project **Search** or the **Tags** filter clears
-it. Projects removed from the list also leave the selection. Drag reordering is
-unavailable while multi-select is enabled.
+it. Drag reordering is unavailable while multi-select is enabled.
 
 Use **Actions > Bulk edit tags** to [edit tags for the selected projects](./project-tags.mdx#edit-tags-for-several-projects).
 
 ### Clear New status for selected projects
 
-Choose **Actions > Mark as not new** to clear New status only for eligible
-selected projects. This does not open the projects or change their last opened
-time. Unpinned projects move to **Recents**; pinned projects keep their position.
+**Actions > Mark as not new** moves eligible unpinned projects to **Recents** without opening them or changing their last opened time. Pinned projects retain their positions.
 
-The **Projects** notification offers **Undo** for successful changes. If some
-changes fail, it names the failed projects. **Retry clearing New** retries only
-those failures; **Retry Undo** retries only the unsuccessful restorations.
-Opening or removing a project can make its Undo unavailable.
+The notification offers **Undo**. **Retry clearing New** and **Retry Undo** apply only to failed changes. Opening or removing a project can invalidate its **Undo** action.
 
 ### Pin or unpin selected projects
 
-Choose **Actions > Pin** or **Actions > Unpin**. Each action changes only
-selected projects whose pin state differs from the requested state.
+**Actions > Pin** places newly pinned projects at the top of **Pinned** in their current display order. Previously pinned projects retain their relative order. **Actions > Unpin** returns projects to **New** or **Recents**. Moving between groups preserves the selection.
 
-Newly pinned projects appear together at the top of **Pinned**, in their current
-display order. Previously pinned projects keep their relative order. **Unpin**
-returns projects to **New** or **Recents** as appropriate. Selection stays active
-as projects move between groups.
-
-If an action partly fails, successful changes remain saved. **Retry** in the
-notification retries failed changes. If saving the pinned order fails, retrying
-the order does not repeat successful pin changes.
+**Retry** repeats only failed operations. For example, if the launcher saved the pins but failed to save their order, it retries only the ordering change.
 
 ### Remove selected projects
 
 1. Choose **Actions > Remove from list**.
-2. Review the project names and count in the confirmation.
-3. Select **Remove**, or **Cancel** to keep every project listed.
+2. Review the selected projects. If prompted, close them in Godot so the launcher can restore the previous [port settings](../settings/project-ports.mdx).
+3. Select **Remove**.
 
-Bulk removal always asks for confirmation, even when individual-project
-confirmation is turned off in **Settings > Behaviour**. Project folders and files
-stay on your device. There is no Undo for removal; [add an existing project](./add-existing-project.mdx)
-to list it again.
+Bulk removal always requires confirmation, regardless of the preference in **Settings > Behaviour**. The project directories remain on disk. To restore a list entry, [add the project again](./add-existing-project.mdx).
 
 <ThemedImage
   className="docs-media-frame"
@@ -182,11 +149,7 @@ to list it again.
   }}
 />
 
-Successful removals leave the list and selection. If some fail, those projects
-remain selected and the notification names the failures. **Retry** opens another
-confirmation for only the failed projects; it does not repeat successful
-removals. A project removed elsewhere is reported as unavailable rather than
-replaced with another target.
+If some removals fail, the affected projects remain selected. **Retry** requests confirmation for those projects only. A project removed elsewhere appears as unavailable.
 
 ## Choose the group order
 
@@ -214,29 +177,17 @@ move and keep the dialog open.
   }}
 />
 
-After saving, the bottom-left **Group order saved** notification offers **Undo**
-to restore the previous order and **View options** to reopen the dialog. If saving
-fails, the existing order stays in place and the dialog keeps your draft for retry.
+The **Group order saved** notification provides **Undo** and **View options**. If saving fails, the previous order remains active and the draft is available for another attempt.
 
 ## Duplicate a project
 
-Open the project's more-actions menu and select **Duplicate** to create an independent copy. Choose the new name, destination, and copied preferences or save data, then set up its tools in **More options**. The source Godot version and renderer stay fixed.
-
-See [Duplicate a Godot Project](./duplicate-project.mdx) for copy choices, GitHub publication, and recovery.
+Select **Duplicate** from the project's more-actions menu. The [copy](./duplicate-project.mdx) inherits the original Godot version and renderer. Editor preferences and game save data are optional.
 
 ## Mark a project as not new
 
-1. Open a new project's more-actions menu.
-2. Select **Mark as not new**.
+Select **Mark as not new** from the project's more-actions menu. Unpinned projects move to **Recents** without a change to their last opened time. Pinned projects retain their position.
 
-The project moves to **Recents**. A pinned project stays in **Pinned**, with its
-position unchanged. This changes only the New status; it does not open the
-project or give it an opening date.
-
-Select **Undo** in the bottom-left **New status cleared** notification to restore
-the status. Undo preserves other changes, such as pinning the project, and is
-available only while the notification remains visible. Opening or removing the
-project makes that Undo unavailable.
+**Undo** in the **New status cleared** notification restores only the project status. Opening or removing the project invalidates this action.
 
 <ThemedImage
   className="docs-media-frame"
@@ -247,11 +198,7 @@ project makes that Undo unavailable.
   }}
 />
 
-Single-project New status notifications dismiss after three seconds. Hover over a notification or
-focus one of its controls to pause the timer. An open dialog also pauses it.
-Use the close button to dismiss it. If a notification action fails, the notification stays
-visible with its actions available for retry. Restarting the app does not restore
-an Undo notification.
+The notification expires after three seconds. Hovering over it, focusing a control or opening a dialog pauses the timer. If an action fails, the notification remains available for another attempt. **Undo** expires when the launcher exits.
 
 ## Open or manage a project
 
@@ -265,15 +212,13 @@ the card actions to:
 - Use the settings button to open [Project Settings](./project-settings.mdx).
 - Use the more-actions button to run or duplicate the project, import or export Godot editor settings, or remove the project from the launcher.
 
-To remove a project, open its more-actions menu and select **Remove Project From List**. Confirm with **Remove** if prompted. The project disappears from the list; its project folder stays on disk.
+To remove an entry, select **Remove Project From List** from the project's more-actions menu. Close the project in Godot if prompted, then confirm with **Remove** when required. The launcher removes its prepared editor files or links and restores managed port settings. The project directory remains on disk.
 
 For the meaning of tool and warning icons in each view, see [Godot Launcher Project Status Icons](./project-badges.mdx).
 
 ### Run a project {#run-project}
 
-Select **Run project** from the project's three-dot more-actions menu to start
-its main scene with the project's selected Godot version. This action is
-available in Cards, Compact, and List views.
+**Run project** in the project's more-actions menu starts the main scene directly with the selected Godot version. Unlike **Edit in Godot**, it does not apply [editor launch arguments](./launch-arguments.mdx) or [editor environment variables](./environment-variables.mdx).
 
 <ThemedImage
   className="docs-media-frame"
@@ -297,17 +242,9 @@ more-actions menu.
   }}
 />
 
-Run starts the project directly. If a new or imported project needs resource
-imports or a C# build, open it in Godot once, let preparation finish, and confirm
-that it runs there before trying **Run project** again. The project folder and
-its selected editor must be available; the menu explains if either is missing.
+New or imported projects may require a resource import or C# build before the first run. Open the project in Godot and run it there once to complete these steps. The menu indicates whether the project directory or editor is missing.
 
-If Godot reports an error, **Godot reported an error** shows a warning with
-the available error detail. The project may still be running, and Godot can
-recover from some errors automatically. The warning does not confirm that the
-project is working correctly. You see at most one such warning per run.
-
-Select **Edit in Godot** to investigate, or **Close** to dismiss the warning.
+**Godot reported an error** displays error details once per run. The game may continue running. Select **Edit in Godot** to investigate.
 
 <ThemedImage
   className="docs-media-frame"
@@ -321,7 +258,7 @@ Select **Edit in Godot** to investigate, or **Close** to dismiss the warning.
 If the project cannot start, the launcher shows **Could not run**. If it starts
 and then exits unsuccessfully, **Project stopped unexpectedly** appears, even
 if an earlier error warning is still open. Use **Edit in Godot**, when available,
-to investigate, or **Close** to dismiss the dialog.
+to investigate.
 
 <ThemedImage
   className="docs-media-frame"
@@ -334,18 +271,13 @@ to investigate, or **Close** to dismiss the dialog.
 
 While the launcher is tracking a running instance, **Run project** is disabled
 with **This project is already running.** Run does not change the project's New
-status or last opened time. Close the running game's window to stop it.
+status or last opened time.
 
 ### Open Terminal Here
 
-Select **Open Terminal Here** in a project's actions in any project
-view to open that project's folder in a terminal. Before using it, enable
-Terminal and choose a detected terminal in [Tool Settings](../settings/tools.mdx#set-up-terminal).
+**Open Terminal Here** opens the project directory in the terminal configured in [Tool Settings](../settings/tools.mdx#set-up-terminal). The action requires terminal support to be enabled and a supported terminal to be available.
 
-If the action reports that Terminal is disabled, enable it in **Tools**. If no
-supported terminal is available, install one in its system location and select
-**Rescan** in the Terminal drawer. See [Tool Settings](../settings/tools.mdx#set-up-terminal)
-for supported terminals and limitations.
+After installing a terminal, select **Rescan** in **Settings > Tools > Terminal**.
 
 ### Open a project in its code editor {#open-in-code-editor}
 
@@ -379,21 +311,13 @@ and its setup guidance.
 />
 
 Choose the associated editor in [Project Settings > Code Editor](./project-settings.mdx#code-editor).
-Manual opening opens the folder without starting Godot or changing its last
-opened time. If it fails, check [code editor troubleshooting](../troubleshooting.md#code-editors).
+Opening the folder directly does not start Godot or update the project's last opened time. For launch errors, see [Code editor troubleshooting](../troubleshooting.md#code-editors).
 
-The [automatic opening setting](../settings/behavior.mdx#open-the-code-editor-alongside-godot)
-opens the editor whenever you edit the project in Godot. It is on by default;
-turn it off in **Settings > Behaviour** to keep opening the code editor manually.
+By default, the launcher also opens the folder when starting the Godot editor. Disable [automatic opening](../settings/behavior.mdx#open-the-code-editor-alongside-godot) in **Settings > Behaviour** to open it manually.
 
 ### Install a missing editor
 
-When a project needs an official editor that is not installed, its Godot
-version shows a warning and the project cannot be opened. Select the download
-icon labelled **Install required editor** to download that exact editor.
-The launcher repairs every listed project that is waiting for the same editor
-when the download finishes. Custom-built editors cannot be downloaded this way;
-register the build instead.
+A warning beside the Godot version indicates that the required editor is unavailable. Select **Install required editor** to download the exact official release for all listed projects that require it. For a custom build, [register the editor](../editors/custom-editors.mdx).
 
 <ThemedImage
   className="docs-media-frame"
@@ -404,23 +328,13 @@ register the build instead.
   }}
 />
 
-In List and Compact views, the same warning appears beside the required Godot version. The
-download action remains available in the row so you can recover without
-changing views.
-
-During a download, select **Cancel editor download**, the X beside its spinner,
-to stop it before extraction starts. This action is available in all three
-views. Cancelling stops the shared download for every project waiting for that
-editor version and edition. The projects stay listed with a missing editor;
-select **Install required editor** to retry.
+**Cancel editor download** is available in all three views until extraction begins. Cancelling interrupts the shared download for every project that requires that version and edition. Select **Install required editor** to retry.
 
 ## Reorder pinned projects
 
-Drag a pinned project's reorder handle to move it. The handle appears when you
-hover over the project and stays visible while dragging. The new order is saved
-on this computer.
+Hover over a pinned project and drag its reorder handle. The launcher records the order on this computer.
 
-You can also reorder with the keyboard:
+To reorder projects with the keyboard, use the following controls.
 
 1. Focus the reorder button for a pinned project.
 2. Press <kbd>Space</kbd> or <kbd>Enter</kbd> to pick it up.

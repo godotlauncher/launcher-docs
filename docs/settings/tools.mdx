@@ -14,7 +14,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Git and Terminal Settings {#tool-settings}
 
-Open **Settings > Tools** to check Git and Git LFS, choose a terminal for project folders, and manage Git identity settings. Each tool shows whether it is available. Git and Git LFS also show their executable path and version.
+**Settings > Tools** lists the Git, Git LFS and terminal installations detected by Godot Launcher. The Git and Git LFS entries include the executable path and version.
 
 <ThemedImage
   className="docs-media-frame"
@@ -27,7 +27,7 @@ Open **Settings > Tools** to check Git and Git LFS, choose a terminal for projec
 
 ## Check Git
 
-Git is ready to use when its status is **Available**. Godot Launcher uses it to create and import repositories and show Git status on project cards.
+The launcher requires Git to create and import repositories and to display repository status in **Projects**.
 
 If Git is **Not found** or its path is unavailable, [install Git](../tools/install-git.md) or restore the installation, then select **Rescan Git** beside it. Godot Launcher does not install or update Git.
 
@@ -41,17 +41,17 @@ Both Git and Git LFS are required. See [Track large assets with Git LFS](../tool
 
 ## Rescan tools
 
-Select the rescan button beside a tool after installing, moving, or updating it. Use the tool's edit button to inspect its settings. The Git and Git LFS drawers show the detected executable path and version.
+After installing, moving or updating a tool, select the rescan button beside its entry.
 
 ## Set up Terminal
 
 1. Open **Settings > Tools** and select **Edit Terminal**.
-2. Enable **Enable terminal for project folders**.
+2. Select **Enable terminal for project folders**.
 3. Under **Terminal application**, choose **Automatic** or a detected terminal by name.
 
-You can now use **Open Terminal Here** from a project's actions to open its folder in that terminal. Changes apply immediately, and the terminal selection is saved separately for each operating system.
+**Open Terminal Here** opens the project directory in the selected terminal. The selection applies immediately and is stored separately for each operating system.
 
-**Automatic** chooses a detected terminal. The supported installations are:
+**Automatic** selects a detected terminal from the following applications.
 
 | Operating system | Terminals |
 | --- | --- |
@@ -107,6 +107,6 @@ To save a project identity preset:
 2. Enable **Use automatically for new repositories** to apply it without another identity prompt, or leave it off to review the preset during project creation.
 3. Select **Save preset**.
 
-Select **Clear preset** to remove the saved preset. You can edit the preset while Git is unavailable; global identity controls require an available Git installation.
+You can edit the preset while Git is unavailable. Changing the global identity requires Git.
 
 For code editor detection and custom executable paths, use [Code Editor Settings](./code-editors.mdx). If Git remains unavailable, see [Troubleshooting](../troubleshooting.md#git).

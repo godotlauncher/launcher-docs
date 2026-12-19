@@ -24,7 +24,7 @@ Use [winget](https://learn.microsoft.com/windows/package-manager/) to install, u
 
 ## Requirements
 
-You need Windows 10 version 1809 (build 17763) or later, or Windows 11, with **App Installer** installed.
+WinGet requires **App Installer** on Windows 10 version 1809 (build 17763) or later, including Windows 11.
 
 Run `winget --info` to check whether winget is available. If the command is not recognised, install or update [App Installer](https://apps.microsoft.com/detail/9nblggh4nns1) through the Microsoft Store. See Microsoft's [WinGet installation guidance](https://learn.microsoft.com/windows/package-manager/winget/#install-winget) if it is still unavailable.
 
@@ -37,7 +37,7 @@ Run `winget --info` to check whether winget is available. If the command is not 
       command: "winget install --id GodotLauncher.Launcher --exact --source winget",
     },
   ]}
-  intro="Run this command to install the latest Godot Launcher version available from the winget source:"
+  intro="This command installs the latest release available from the winget source."
 />
 
 Follow any agreement or administrator prompts. When installation finishes, open **Godot Launcher** from the Windows Start menu.
@@ -55,12 +55,11 @@ Follow any agreement or administrator prompts. When installation finishes, open 
       command: "winget upgrade --id GodotLauncher.Launcher --exact --source winget",
     },
   ]}
-  intro="Run the first command and look for GodotLauncher.Launcher in the list. Run the second command to install its update."
 />
 
-The [upgrade command](https://learn.microsoft.com/windows/package-manager/winget/upgrade) without arguments only lists updates. The command with the package ID installs the update.
+Without arguments, the [upgrade command](https://learn.microsoft.com/windows/package-manager/winget/upgrade) lists available updates. Specifying the package ID installs the update for that package.
 
-**No applicable update found** means winget found no applicable update in the selected source. A newer release may appear on [GitHub](https://github.com/godotlauncher/launcher/releases) before it becomes available through winget.
+If winget reports **No applicable update found**, the release may still be pending in the winget source. Releases can appear on [GitHub](https://github.com/godotlauncher/launcher/releases) first.
 
 ## Check installed and available versions {#discover-other-manifest-details}
 
@@ -78,7 +77,7 @@ The [upgrade command](https://learn.microsoft.com/windows/package-manager/winget
   ]}
 />
 
-To reinstall, wait for the uninstall to finish, then run the [install command](#install-the-latest-release).
+To reinstall the package, run the [install command](#install-the-latest-release) after removal.
 
 ## Troubleshooting {#troubleshooting-tips}
 

@@ -14,16 +14,14 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Connect GitHub to Godot Launcher {#connections}
 
-Connect GitHub to browse and import repositories you can access, including private repositories, or publish a new project to a private repository. Manage your connections in **Settings > Connections**.
-
-You do not need a GitHub connection to [clone a public Git repository](../projects/import-repository.mdx#clone-a-public-repository).
+A GitHub connection allows Godot Launcher to import repositories accessible to your account, including private repositories, and publish new projects to private repositories. [Public Git imports](../projects/import-repository.mdx#clone-a-public-repository) also support anonymous HTTPS access.
 
 ## Connect GitHub
 
 1. Open **Settings > Connections** and select **Connect GitHub**.
 2. Select **Continue in browser**. Authorise Godot Launcher on GitHub, choose the repositories the GitHub App can access, then return to the launcher.
-3. Select the personal account or organisation installations you want to connect. Use **Select all** to choose every available installation. If an account or organisation is missing, select **Manage access on GitHub**.
-4. Select **Connect selected**. The button includes the number of selected connections. Once saved, they appear in **Settings > Connections**.
+3. Select the installations for the personal accounts or organisations to connect. For missing installations, select **Manage access on GitHub**.
+4. Select **Connect selected**.
 
 <ThemedImage
   className="docs-media-frame"
@@ -40,7 +38,7 @@ Cancelling before you select **Connect selected** leaves existing connections un
 
 ## Manage repository access
 
-In **Settings > Connections**, select **Manage GitHub connections**. Select **Manage repository access** beside an installation to change its repository selection on GitHub. Hover over an action icon or focus it with the keyboard to see its label.
+Open **Settings > Connections > Manage GitHub connections**. Select **Manage repository access** beside an installation to change its repository selection on GitHub.
 
 <ThemedImage
   className="docs-media-frame"
@@ -67,7 +65,7 @@ See [Disconnecting and revoking access](../connections/github-connection-securit
 
 - **Reconnect required:** Select **Reconnect** and complete the browser flow with the same GitHub account.
 - **Unavailable:** Check that the GitHub App is still installed and has access to the repositories you need. Use **Manage repository access** where available to review the installation on GitHub.
-- If updated permissions are needed, follow the connection action offered when importing or publishing, then review the requested permissions on GitHub. Import access may remain available while publishing is disabled. You can complete the connection dialog and return to your current task.
+- **Updated permissions required:** Review the requested permissions on GitHub when prompted during import or publication. Import access may remain available while publishing is disabled.
 - **Secure storage unavailable:** Set up or unlock your system keyring, fully restart Godot Launcher, then try again. The launcher cannot save a connection without secure credential storage.
 
 ### Linux credential storage

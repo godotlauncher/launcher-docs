@@ -137,7 +137,7 @@ const config: Config = {
           lastVersion: "1.14",
           versions: {
             current: {
-              label: "Next",
+              label: "1.15 (prerelease)",
               path: "next",
               banner: "unreleased",
             },
@@ -180,6 +180,9 @@ const config: Config = {
   ],
 
   themeConfig: {
+    docs: {
+      sidebar: { autoCollapseCategories: true },
+    },
     algolia: {
       appId: process.env.ALGOLIA_APP_ID ?? "",
       apiKey: process.env.ALGOLIA_API_KEY ?? "",

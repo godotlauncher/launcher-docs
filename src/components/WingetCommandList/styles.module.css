@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  margin-bottom: var(--ifm-leading);
 }
 
 .intro {
@@ -16,54 +17,52 @@
 
 .codeBlock {
   position: relative;
-  background-color: var(--ifm-color-emphasis-0);
+  background-color: var(--site-soft);
+  border: 1px solid var(--site-line);
   border-radius: 8px;
-  padding: 1rem 3rem 1rem 1rem;
+  padding: 0.75rem 3.5rem 1rem 1rem;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
 }
 
 .codeLabel {
   font-size: 0.75rem;
   font-weight: 600;
-  opacity: 0.65;
-  position: absolute;
-  top: 0.5rem;
-  left: 1rem;
+  color: var(--site-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .codeText {
-  color: var(--ifm-color-base);
-  opacity: 0.9;
-  padding-top: 1rem;
+  padding-top: 0.25rem;
+  overflow-wrap: anywhere;
 }
 
 .copyButton {
   cursor: pointer;
   background: none;
   border: none;
-  color: var(--ifm-color-secondary);
+  color: var(--site-muted);
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: 0.375rem;
+  right: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--ifm-button-border-radius);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.25rem;
 }
 
-.copyButton:hover {
-  color: var(--ifm-color-base);
+.copyButton:is(:hover, :focus-visible) {
+  color: var(--ifm-link-color);
+  background: var(--ifm-background-surface-color);
 }
 
 .hint {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--site-muted);
 }
 

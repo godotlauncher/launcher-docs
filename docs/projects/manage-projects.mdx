@@ -244,11 +244,16 @@ more-actions menu.
 
 New or imported projects may require a resource import or C# build before the first run. Open the project in Godot and run it there once to complete these steps. The menu indicates whether the project directory or editor is missing.
 
-**Godot reported an error** displays error details once per run. The game may continue running. Select **Edit in Godot** to investigate.
+If the launcher detects an error, it shows the **Godot reported an error** dialog
+once per run. The game may continue running.
+
+You can select and copy part of the error message or use **Copy** to copy the
+entire message shown. The dialog stays open so you can select **Edit in Godot**
+to investigate.
 
 <ThemedImage
   className="docs-media-frame"
-  alt="Godot error warning with error detail and Close and Edit in Godot actions"
+  alt="Godot reported an error dialog with the Copy button beside the error message"
   sources={{
     light: '/img/screenshots/screen_projects_run_diagnostic_light.webp',
     dark: '/img/screenshots/screen_projects_run_diagnostic_dark.webp',

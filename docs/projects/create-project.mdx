@@ -46,7 +46,7 @@ The destination must be available and empty. If it already contains files, choos
 
 :::warning Creating inside another Git repository
 
-If the chosen folder is inside a Git repository, the launcher asks before creating the project. Select **Cancel** to choose another location, or **Continue** to create the project without a separate repository, initial commit, Git LFS setup, or GitHub publication. The completion message lists the actions skipped.
+If the launcher detects a Git repository containing the chosen folder, it asks before creating the project. Select **Cancel** to choose another location, or **Continue** to create the project without a separate repository, initial commit, Git LFS setup, or GitHub publication. The completion message lists the actions skipped.
 
 :::
 
@@ -110,7 +110,7 @@ Git needs a name and email for the first commit. The launcher uses your configur
 
 See [Using Git With Godot Launcher](../tools/using-git-with-godot-launcher.mdx) for identity choices, presets, and generated files.
 
-If Git or Git LFS is unavailable, check **Settings > Tools**. You can create a project without Git, or use Git without Git LFS.
+If Git or Git LFS is unavailable, check [**Settings > Tools**](../settings/tools.mdx#check-git). You can create a local project without Git, or use Git without Git LFS. **Use Git LFS** and **Publish to GitHub** appear only when **Initialize Git Repository** is enabled.
 
 ## Publish a new project to GitHub
 

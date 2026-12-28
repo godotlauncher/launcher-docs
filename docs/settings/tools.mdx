@@ -27,9 +27,14 @@ import ThemedImage from '@theme/ThemedImage';
 
 ## Check Git
 
-The launcher requires Git to create and import repositories and to display repository status in **Projects**.
+Godot Launcher requires Git 2.46.0 or later for all Git operations. These include detecting and creating local repositories, cloning from public URLs or connected GitHub accounts, initialising submodules, and publishing to GitHub.
 
-If Git is **Not found** or its path is unavailable, [install Git](../tools/install-git.md) or restore the installation, then select **Rescan Git** beside it. Godot Launcher does not install or update Git.
+- **Update required** means the detected version is too old.
+- **Unrecognised version** means the launcher cannot verify the version Git reports.
+
+For either warning, **Download Git** opens the official download page in your browser. If the status is **Not found** or **Path not found**, [install Git](../tools/install-git.md) or restore the installation.
+
+After installing or updating Git, select **Rescan Git** and check that the status changes to **Available**.
 
 See [Git setup for Godot projects](../tools/using-git-with-godot-launcher.mdx) for new and existing repositories.
 

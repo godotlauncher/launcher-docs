@@ -51,7 +51,7 @@ Supported custom Godot save folders are included. The copy uses its own save loc
 ## Choose tools and create the copy
 
 1. In **More options**, check the **Code Editor**. The launcher preselects the source project's choice even if you disabled **Godot editor preferences**.
-2. Leave **Create a new Git repository** enabled to start a new repository and initial commit. Enable **Use Git LFS** if needed.
+2. Leave **Create a new Git repository** enabled to give the copy its own repository. Enable **Use Git LFS** if needed. If Git is unavailable, check [**Settings > Tools**](../settings/tools.mdx#check-git).
 3. Optionally enable **Publish to a private GitHub repository**, then choose the owner and repository name. See [publishing requirements and recovery](./create-project.mdx#publish-a-new-project-to-github).
 4. Leave **Open in Godot** enabled to open the copy when it is ready.
 5. Select **Duplicate project**, or **Duplicate and publish** when publishing is enabled. If the matching official Godot editor needs downloading, the action includes **Install**.
@@ -65,7 +65,7 @@ Supported custom Godot save folders are included. The copy uses its own save loc
   }}
 />
 
-If the destination is inside another Git repository, the launcher asks before continuing. Continuing uses that repository without creating a separate repository or initial commit, configuring Git LFS, or publishing to GitHub.
+If the launcher detects a Git repository containing the destination, it asks before continuing. Continuing uses that repository without creating a separate repository or initial commit, configuring Git LFS, or publishing to GitHub.
 
 **Back** preserves the current configuration. Closing the drawer discards it.
 

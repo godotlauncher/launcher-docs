@@ -72,7 +72,9 @@ The identity is read-only for linked worktrees and projects inside a parent repo
 
 ### When Git is unavailable
 
-If a project is configured for Git but Godot Launcher cannot find Git, both the Git summary and commit identity show **Unavailable**, and **Update** is disabled. Install Git or open **Settings > Tools > Git** and rescan it, then return to Project Settings.
+For a project already configured for Git, **Unavailable** means Godot Launcher cannot use Git to read or update the commit identity. The repository itself is unchanged.
+
+Select **Check Git settings** to open [**Settings > Tools**](../settings/tools.mdx#check-git). Once Git is **Available**, return to **Source Control**.
 
 <ThemedImage
   className="docs-media-frame"

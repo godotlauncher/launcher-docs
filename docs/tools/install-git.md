@@ -2,7 +2,7 @@
 id: install-git
 sidebar_label: Install Git
 title: "Install Git for Godot Launcher"
-description: "Install Git, rescan it in Godot Launcher, and check that it is available for creating and importing project repositories."
+description: "Check which version of Git Godot Launcher detects, install or update Git, and rescan it in Settings."
 slug: "/integrations/install-git"
 tags:
   - guides
@@ -10,21 +10,30 @@ tags:
   - setup-guide
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+
 # Install Git for Godot Launcher {#installing-git}
 
-Godot Launcher uses the system Git installation to create and import repositories and display repository status in **Projects**.
+Godot Launcher's Git features require **Git 2.46.0 or later**. Without Git, you can still create local projects, [add projects from disk](../projects/add-existing-project.mdx), and [manage GitHub connections](../settings/connections.mdx).
 
 ## Check whether Git is installed
 
-```bash
-git --version
-```
+Open **Settings > Tools** to check the detected Git version and executable path. If Git is **Available**, [skip to project setup](#initialize-a-repository).
 
-If the command is not found, install Git from the [official Git downloads page](https://git-scm.com/downloads) and follow the instructions for your operating system.
+If Git is missing, follow the [installation instructions for your operating system](https://git-scm.com/install/). If the launcher shows **Update required** or **Unrecognised version**, select **Download Git** to open the same page. Godot Launcher does not install or update Git.
+
+<ThemedImage
+  className="docs-media-frame"
+  alt="Git in Settings > Tools showing Update required and the Download Git link below the detected version"
+  sources={{
+    light: '/img/screenshots/screen_settings_tools_git_update_required_light.webp',
+    dark: '/img/screenshots/screen_settings_tools_git_update_required_dark.webp',
+  }}
+/>
 
 ## Rescan in Godot Launcher
 
-After installing Git, open **Settings > Tools** and select **Rescan Git**. If the status does not change to **Available**, see [Git troubleshooting](../troubleshooting.md#git).
+After installing or updating Git, open **Settings > Tools** and select **Rescan Git**. If the status does not change to **Available**, see [Git troubleshooting](../troubleshooting.md#git).
 
 ## Project repositories {#initialize-a-repository}
 

@@ -191,9 +191,11 @@ Disable the affected [argument](./projects/launch-arguments.mdx) or [environment
 
 ## Git
 
-### Git is not found
+### Git is unavailable {#git-is-not-found}
 
-Install Git, then open **Settings > Tools** and select **Rescan Git** beside Git. Confirm that its status changes to **Available**. See [Install Git for Godot Launcher](./tools/install-git.md) for installation steps.
+Open [**Settings > Tools**](./settings/tools.mdx#check-git) to check whether Git is missing, out of date, or reporting an unrecognised version. [Install or update Git](./tools/install-git.md), then select **Rescan Git**.
+
+If the warning persists, compare the version in **Tools** with the output of `git --version` in your terminal. If they differ, check that you updated the Git installation at the path shown in **Tools**.
 
 ### Git needs a name and email
 
@@ -265,7 +267,7 @@ session. Remove that flag and restart the launcher to use the saved choice.
 
 ### Remote import choices are disabled
 
-Open **Settings > Tools** and confirm that Git is available. **From this computer** and **Scan folder** remain available while the launcher checks Git or when Git cannot be found.
+Both remote import options are disabled until Git is **Available**. In **Projects > Add**, select **Check Git settings** to open [**Settings > Tools**](./settings/tools.mdx#check-git). You can still [add local projects](./projects/add-existing-project.mdx) without Git.
 
 ### No GitHub repositories are available
 

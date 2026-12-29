@@ -45,6 +45,14 @@ const config: Config = {
       "@docusaurus/plugin-client-redirects",
       {
         redirects: [
+          // Earlier launchers request the patch or the full prerelease version.
+          {
+            from: [
+              "/release-notes/1.15.0",
+              "/release-notes/1.15.0-beta.1",
+            ],
+            to: "/release-notes/1.15/",
+          },
           {
             from: "/getting-started/launcher-settings",
             to: "/settings",

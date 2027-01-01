@@ -65,7 +65,7 @@ Project build choices are stored in `projects.json`. Selecting a build connects 
 
 ## Config files
 
-Godot Launcher stores these files in `<home>/.gd-launcher`:
+Godot Launcher stores these files in `<home>/.gd-launcher`. To open this folder in your file manager, select **Help > Community and Support > Open configuration folder**.
 
 | File | Purpose |
 | --- | --- |

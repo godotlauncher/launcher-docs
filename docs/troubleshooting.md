@@ -339,4 +339,6 @@ The saved preference does not change. The launcher can use it again when a tray 
 
 Use [Help & Support](./support/help-and-support.md) to report a reproducible bug, or ask the [community](./support/community.md). Include the Godot Launcher version, operating system, steps to reproduce the problem, and any relevant editor version or error message.
 
+To find the current Godot Launcher log, select **Help > Community and Support > Open log folder**.
+
 Before sharing logs, remove project names, local paths, usernames, and other personal information. Never share passwords, access tokens, or other credentials.

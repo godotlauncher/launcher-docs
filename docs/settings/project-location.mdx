@@ -14,7 +14,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Change the Default Project Folder {#project-location-settings}
 
-The default project folder in Godot Launcher is the base location for new projects. Change it in **Settings > Projects**. Existing projects stay in their current folders, including projects you add to the launcher.
+Godot Launcher creates each new project in a subdirectory of the default project folder. Changing the default has no effect on existing or imported projects.
 
 <ThemedImage
   className="docs-media-frame"
@@ -27,17 +27,13 @@ The default project folder in Godot Launcher is the base location for new projec
 
 ## Change the default folder {#project-location}
 
-1. Open **Settings > Projects**.
-2. Under **Project Location**, select **Browse**.
-3. Choose a folder in the system folder picker.
+In **Settings > Projects > Project Location**, select **Browse** and choose the parent directory. **Default Location** displays the selected path and is read-only.
 
-The selected folder appears in **Default Location** and is used for new projects. Use **Browse** to change it; the path field cannot be edited directly.
+## Project-specific location {#create-one-project-somewhere-else}
 
-## Create one project somewhere else
+In **New Project**, edit **Project location** or select the folder button. The launcher appends the project directory name to this path without changing the default.
 
-In **New Project**, edit **Project location** or use its folder button to choose another base folder. Godot Launcher appends the project's folder name to this path. The default location in Settings stays unchanged.
-
-To return to the default folder, select **Use default location**. This option appears after you change or clear the path.
+After editing or clearing the path, select **Use default location** to restore the default for this project.
 
 See [Creating a Project](../projects/create-project.mdx) for the full project creation flow.
 

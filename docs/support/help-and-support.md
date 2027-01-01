@@ -13,7 +13,7 @@ tags:
 
 # Godot Launcher Help and Support {#help--support}
 
-Open **Help** in Godot Launcher to find documentation, community links, bug reports, and contribution resources.
+The **Help** view in Godot Launcher links to the documentation, issue tracker and community Discord.
 
 ## Troubleshoot a Problem {#godot-launcher-resources}
 
@@ -21,11 +21,11 @@ Start with the [troubleshooting guide](../troubleshooting.md) for common install
 
 ## Report a Bug
 
-[Report a Godot Launcher bug on GitHub](https://github.com/godotlauncher/launcher/issues/new?template=bug_report.yaml). Include your operating system, launcher version, what you expected to happen, and the steps that reproduce the problem. See the [troubleshooting guide](../troubleshooting.md) for advice on removing personal information from logs before sharing them.
+[Report a bug on GitHub](https://github.com/godotlauncher/launcher/issues/new?template=bug_report.yaml). Include the operating system, launcher version, steps to reproduce the issue, expected behaviour and actual result. [Remove personal information from logs](../troubleshooting.md#still-need-help) before attaching them.
 
 ## Ask the Community {#community-and-support}
 
-Select **Join Community** in the sidebar or use the Discord link on the **Help** screen to ask questions and discuss ideas. The [community page](./community.md) describes ways to take part.
+Select **Join Community** in the sidebar or follow the Discord link in **Help** to join the [Godot Launcher community](./community.md).
 
 ## Contribute {#how-to-contribute}
 

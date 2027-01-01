@@ -16,32 +16,18 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Visual Studio Code Setup for Godot
 
-[Visual Studio Code](https://code.visualstudio.com/) is supported by Godot Launcher. Select it for a project to open scripts in VS Code when you launch Godot through Godot Launcher. The launcher also maintains the project's VS Code workspace files.
-
-Godot Launcher does not install VS Code or its extensions.
+Godot Launcher can configure [Visual Studio Code](https://code.visualstudio.com/) (VS Code) as the external script editor for a Godot project. The integration includes workspace settings, debug configurations and extension recommendations.
 
 ## Install Visual Studio Code
 
-Download and install VS Code from the [official Visual Studio Code download page](https://code.visualstudio.com/download).
+1. [Install VS Code](https://code.visualstudio.com/download).
+2. In **Settings > Code Editors**, select **Rescan** on the **Visual Studio Code** card and enable the editor.
 
-Then make it available in Godot Launcher:
-
-1. Open **Settings > Code Editors**.
-2. Find the **Visual Studio Code** card and select **Rescan**.
-3. Keep the editor **Enabled** so you can choose it for projects.
-
-Select the star on its card to make VS Code the default for new projects. See [Code Editor Settings](../settings/code-editors.mdx) for custom paths and launch arguments.
+Select the star to use VS Code as the default for new projects. [Code Editor Settings](../settings/code-editors.mdx) covers custom executable paths and script navigation arguments.
 
 ## Choose VS Code for a project
 
-For a new project, select **Visual Studio Code** from **Code Editor** in the **New Project** drawer.
-
-For an existing project:
-
-1. Select **Project settings** on the project card.
-2. Open the **Code Editor** tab.
-3. Choose **Visual Studio Code**.
-4. Select **Update**.
+For new projects, select **Visual Studio Code** under **New Project > Code Editor**. For existing projects, select **Visual Studio Code** under **Project Settings > Code Editor** and select **Update**.
 
 <ThemedImage
   className="docs-media-frame"
@@ -52,26 +38,22 @@ For an existing project:
   }}
 />
 
-The next time you launch Godot through Godot Launcher, opening a script uses VS Code. The launcher creates or updates the `.vscode` files described below.
-
-To stop using an external code editor, select **None** in the same tab and select **Update**. Existing `.vscode` files stay in place.
+The next time the launcher opens the project, Godot opens scripts in VS Code. To restore Godot's built-in script editor, select **None** and **Update**. This preserves existing `.vscode` files.
 
 ## Workspace files and extension recommendations
 
-For a standard Godot project, the launcher can maintain:
+The launcher configures the following files in the project's `.vscode` directory.
 
-- `.vscode/settings.json`, including the matching Godot editor path.
-- `.vscode/extensions.json`, with recommendations for Godot Tools and a Godot theme extension.
+| File | Configuration |
+| --- | --- |
+| `settings.json` | Path to the project's Godot executable and language server settings |
+| `extensions.json` | Recommendations for Godot Tools, a Godot theme and, for .NET projects, Microsoft C# |
+| `launch.json` | GDScript launch profile and, for .NET projects, a C# debug configuration |
+| `tasks.json` | Build task for .NET projects |
 
-For a Godot .NET project using C#, it can also add:
+Install the recommended extensions from VS Code. The launcher adds **GDScript: Launch** if the workspace lacks a compatible launch profile. [Project Ports](../settings/project-ports.mdx) can also add a separate profile for debugging through the running Godot editor.
 
-- The Microsoft C# extension to the recommendations.
-- A `.vscode/tasks.json` build task.
-- A `.vscode/launch.json` configuration for running and debugging the project.
-
-Selecting VS Code adds extension recommendations; it does not install the extensions. Open the project folder in VS Code and install the extensions you need.
-
-When updating workspace files, Godot Launcher preserves settings and entries it does not manage. Switching from VSCodium replaces the entries managed for that editor, while keeping other valid recommendations, tasks, and launch configurations.
+Switching from VSCodium replaces the entries managed for that editor. Other valid settings, recommendations, tasks and launch configurations are preserved.
 
 For manual Godot Tools configuration, see the [Godot Tools extension documentation](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools#godot-tools).
 
@@ -81,4 +63,5 @@ For editor detection and project setup recovery, see [Troubleshooting](../troubl
 
 - [Code Editor Settings](../settings/code-editors.mdx)
 - [Project Settings](../projects/project-settings.mdx)
+- [Project Ports](../settings/project-ports.mdx)
 - [VSCodium Setup for Godot](./vscodium-setup.md)

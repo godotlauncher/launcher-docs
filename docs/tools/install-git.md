@@ -2,7 +2,7 @@
 id: install-git
 sidebar_label: Install Git
 title: "Install Git for Godot Launcher"
-description: "Install Git, rescan it in Godot Launcher, and check that it is available for creating and importing project repositories."
+description: "Check which version of Git Godot Launcher detects, install or update Git, and rescan it in Settings."
 slug: "/integrations/install-git"
 tags:
   - guides
@@ -10,33 +10,34 @@ tags:
   - setup-guide
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+
 # Install Git for Godot Launcher {#installing-git}
 
-Godot Launcher uses your Git installation to create and import repositories and show project Git status. Install Git separately, then rescan it in the launcher.
+Godot Launcher's Git features require **Git 2.46.0 or later**. Without Git, you can still create local projects, [add projects from disk](../projects/add-existing-project.mdx), and [manage GitHub connections](../settings/connections.mdx).
 
 ## Check whether Git is installed
 
-Open a terminal and run:
+Open **Settings > Tools** to check the detected Git version and executable path. If Git is **Available**, [skip to project setup](#initialize-a-repository).
 
-```bash
-git --version
-```
+If Git is missing, follow the [installation instructions for your operating system](https://git-scm.com/install/). If the launcher shows **Update required** or **Unrecognised version**, select **Download Git** to open the same page. Godot Launcher does not install or update Git.
 
-If the command is not found, install Git from the [official Git downloads page](https://git-scm.com/downloads) and follow the instructions for your operating system.
+<ThemedImage
+  className="docs-media-frame"
+  alt="Git in Settings > Tools showing Update required and the Download Git link below the detected version"
+  sources={{
+    light: '/img/screenshots/screen_settings_tools_git_update_required_light.webp',
+    dark: '/img/screenshots/screen_settings_tools_git_update_required_dark.webp',
+  }}
+/>
 
 ## Rescan in Godot Launcher
 
-After installation:
+After installing or updating Git, open **Settings > Tools** and select **Rescan Git**. If the status does not change to **Available**, see [Git troubleshooting](../troubleshooting.md#git).
 
-1. Open **Settings > Tools**.
-2. Select **Rescan Git** beside Git.
-3. Confirm that Git is marked **Available**.
+## Project repositories {#initialize-a-repository}
 
-## Set up a project repository {#initialize-a-repository}
-
-Once Git is **Available**, follow [Git setup for Godot projects](./using-git-with-godot-launcher.mdx). That guide explains how to create a repository for a new or existing project, choose a commit identity, and use Git LFS.
-
-If Git remains unavailable after a rescan, see [Troubleshooting](../troubleshooting.md#git).
+[Git setup for Godot projects](./using-git-with-godot-launcher.mdx) covers repository initialisation, commit identities and Git LFS.
 
 ## Related guides
 

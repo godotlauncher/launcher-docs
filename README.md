@@ -14,7 +14,7 @@ Discuss major content or structure changes in an issue or on the [community Disc
 
 ## Development
 
-Use Node.js 24 and npm. The repository declares npm 12.0.2 as its package manager.
+Use Node.js 24 and npm. The repository declares npm 12.2.3 as its package manager.
 
 ### 1. Fork the repository
 

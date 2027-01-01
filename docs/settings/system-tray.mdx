@@ -15,7 +15,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Use the Godot Launcher System Tray {#system-tray}
 
-The Godot Launcher system tray lets you open pinned and recent Godot projects, reopen the launcher window, or quit the application. Godot Launcher can keep running in the tray while its main window is hidden.
+The Godot Launcher tray menu provides access to pinned and recent projects while the main window is hidden.
 
 <ThemedImage
   className="docs-media-frame"
@@ -34,34 +34,28 @@ The Godot Launcher system tray lets you open pinned and recent Godot projects, r
 
 Select **Quit** to stop Godot Launcher completely.
 
-## Choose what happens when closing the window
+## Closing the window {#choose-what-happens-when-closing-the-window}
 
-By default, closing the Godot Launcher window hides it to the tray when a usable tray is available.
+By default, closing the window hides it in the tray. To exit the application instead, select **Quit Godot Launcher** under [**Settings > Behaviour > Window Close**](./behavior.mdx#choose-what-happens-when-closing-the-window).
 
-To quit when closing the window, open **Settings > Behavior** and select **Quit Godot Launcher** under **Window Close**. The choice is saved automatically. See [Window closing options](./behavior.mdx#choose-what-happens-when-closing-the-window) for details.
+## Opening a project {#choose-post-launch-behavior}
 
-## Choose what happens after opening a project {#choose-post-launch-behavior}
+[**Settings > Behaviour > Project Launch Action**](./behavior.mdx#choose-what-happens-after-opening-a-project) defaults to **Close to system tray**. This setting is independent of **Window Close**.
 
-Open **Settings > Behavior** and select **Close to system tray** under **Project Launch Action**. After a project opens, Godot Launcher hides its window if a usable tray is available.
+## Linux desktops without a system tray {#when-the-tray-is-unavailable-on-linux}
 
-To keep the window visible or minimise it instead, see [Behaviour Settings](./behavior.mdx#choose-what-happens-after-opening-a-project).
-
-## When the tray is unavailable on Linux
-
-:::warning Linux tray availability
-Some Linux desktops do not provide a usable system tray. If no usable tray is available, Godot Launcher leaves its window visible after opening a project. Closing the launcher window quits the application. See [Linux system tray troubleshooting](../troubleshooting.md#system-tray) for details.
-:::
+If the desktop does not provide a [system tray](../troubleshooting.md#system-tray), the window remains visible after a project opens. Closing the window exits the launcher.
 
 ## Start with your computer
 
-On Windows and macOS, you can start Godot Launcher in the tray when you sign in. Enable **Start when computer starts.** and **Start in tray.** in **Settings > Behavior**. See [Startup settings](./behavior.mdx#start-the-launcher-with-your-computer) for details and platform support.
+On Windows and macOS, open [**Settings > Behaviour > Startup Preference**](./behavior.mdx#start-the-launcher-with-your-computer). To start Godot Launcher when you sign in, enable **Start when computer starts.** To keep the window hidden in the tray, enable **Start in tray.**
 
 ## Quick-launch pinned and recent projects {#quick-launch-recent-projects}
 
-**Pinned Projects** shows your first three pinned projects in their saved order. If you have more pins, select **More...** to see the rest in the same order. To choose which projects appear first, [reorder your pinned projects](../projects/manage-projects.mdx#reorder-pinned-projects).
+**Pinned Projects** lists the first three projects in [pin order](../projects/manage-projects.mdx#reorder-pinned-projects). The **More...** submenu lists the remaining pins.
 
-Below the pins, **Recent Projects** lists up to three projects last opened through Godot Launcher on this computer. The three pins already visible in the main menu are omitted from recents. A project inside **More...** can also appear in **Recent Projects**.
+**Recent Projects** lists up to three projects last opened on this computer, excluding the three visible pins. Projects under **More...** can also appear in this list.
 
-Empty sections are hidden. If neither section has projects, the tray keeps its **Show Godot Launcher** and **Quit** commands. Unavailable projects are disabled; open **Projects** to check the project or choose an available editor.
+Empty sections are hidden. For a disabled entry, check the project path and editor availability in **Projects**.
 
 The project's launch settings also apply when opening it from the tray. See [Launch Godot in a Terminal](../projects/launch-godot-in-terminal.mdx) to keep editor output visible after Godot closes.

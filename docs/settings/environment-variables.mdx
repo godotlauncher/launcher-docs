@@ -1,0 +1,45 @@
+---
+title: Default Environment Variables
+sidebar_label: Default Environment Variables
+slug: /settings/environment-variables
+description: "Set the environment variables that projects inherit when you start the Godot editor."
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+# Default Environment Variables
+
+Godot Launcher sets environment variables for the Godot editor process. For example, projects that use the same .NET installation can share a single `DOTNET_ROOT` value.
+
+:::warning Values are stored as plain text
+
+The launcher stores defaults in `prefs.json` and project values in `projects.json`. Do not enter passwords, access tokens or other secrets.
+
+:::
+
+## Set defaults
+
+1. Open **Settings > Environment Variables** and select **Add variable**.
+2. Enter a unique **Name** and a single-line **Value**. A blank value sets an empty string.
+3. Select **Save**.
+
+Enabled defaults override variables of the same name in the launcher's environment. Changes apply to new and existing projects the next time the editor starts from the launcher. **Run project** uses the normal process environment.
+
+<ThemedImage
+  className="docs-media-frame"
+  alt="Default environment variables with DOTNET_ROOT entered in the Name field and a local path in the Value field"
+  sources={{
+    light: '/img/screenshots/screen_editor_environment_defaults_light.webp',
+    dark: '/img/screenshots/screen_editor_environment_defaults_dark.webp',
+  }}
+/>
+
+## Variable names {#variable-names}
+
+Names begin with an ASCII letter or underscore and may also contain digits after the first character. Each name must be unique within the list, including disabled entries.
+
+The prefix `GODOT_LAUNCH_` is reserved on all platforms. Windows also reserves `SystemRoot`, `ComSpec` and `ErrorLevel` and treats variable names as case-insensitive.
+
+## Change variables for one project
+
+Use [**Project Settings > Environment Variables**](../projects/environment-variables.mdx) to override or skip a default for one project. To disable a default for all projects, clear its switch in **Settings > Environment Variables** and select **Save**.

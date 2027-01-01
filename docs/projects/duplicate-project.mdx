@@ -14,11 +14,9 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Duplicate a Godot Project
 
-Godot Launcher can create a new project from an existing project's files. The original stays in place. The copy has its own folder, Godot editor preferences, and local game save data.
+Godot Launcher duplicates a project into a separate directory with independent editor preferences and game save data. The copy uses the same Godot version, build flavour and renderer as the original.
 
-Use duplication to start a variation of a project or reuse your own starting project. The copy keeps the source's exact Godot version, build flavour, and renderer. Duplication does not upgrade or convert the project.
-
-## Choose the copy
+## Destination and contents {#choose-the-copy}
 
 1. Save your work in the source project. Avoid changing its files while copying.
 2. In **Projects**, open the project's more-actions menu and select **Duplicate**.
@@ -40,20 +38,20 @@ The new name, project folder, and editor settings must be available. The destina
 
 ### Godot editor preferences
 
-**Godot editor preferences** is enabled by default. It copies the source's main editor preferences, such as its theme, into the copy's separate editor environment. It does not copy every file in the source editor's data folder.
+By default, the copy inherits the source project's main editor preferences, including its theme. Other files in the editor data directory are excluded.
 
-Turn this off to use fresh preferences. Missing preferences use defaults. If the preferences cannot be read, correct the source file or turn this option off before trying again.
+Disable **Godot editor preferences** to use the defaults. Missing preferences also use the defaults. If the source file is unreadable, correct it or disable this option before retrying.
 
 ### Game save data
 
-**Game save data** is off by default, so the copy starts fresh. Enable it to copy local persistent data, such as saved progress and player settings, from the source project's Godot `user://` folder.
+Enable **Game save data** to include saved progress and player settings from the source project's `user://` directory. This option is disabled by default.
 
 Supported custom Godot save folders are included. The copy uses its own save location, and runtime save data is not included in GitHub publication. Files saved through arbitrary paths outside Godot `user://` are not copied by this option.
 
 ## Choose tools and create the copy
 
-1. In **More options**, choose the **Code Editor**. Its integration is applied to the copy.
-2. Leave **Create a new Git repository** enabled to start a new repository and initial commit. Enable **Use Git LFS** if needed.
+1. In **More options**, check the **Code Editor**. The launcher preselects the source project's choice even if you disabled **Godot editor preferences**.
+2. Leave **Create a new Git repository** enabled to give the copy its own repository. Enable **Use Git LFS** if needed. If Git is unavailable, check [**Settings > Tools**](../settings/tools.mdx#check-git).
 3. Optionally enable **Publish to a private GitHub repository**, then choose the owner and repository name. See [publishing requirements and recovery](./create-project.mdx#publish-a-new-project-to-github).
 4. Leave **Open in Godot** enabled to open the copy when it is ready.
 5. Select **Duplicate project**, or **Duplicate and publish** when publishing is enabled. If the matching official Godot editor needs downloading, the action includes **Install**.
@@ -67,20 +65,20 @@ Supported custom Godot save folders are included. The copy uses its own save loc
   }}
 />
 
-If the destination is inside another Git repository, the launcher asks before continuing. Continuing uses that repository without creating a separate repository or initial commit, configuring Git LFS, or publishing to GitHub.
+If the launcher detects a Git repository containing the destination, it asks before continuing. Continuing uses that repository without creating a separate repository or initial commit, configuring Git LFS, or publishing to GitHub.
 
-**Back** preserves your choices. Closing the drawer discards them; reopening starts a new copy.
+**Back** preserves the current configuration. Closing the drawer discards it.
 
 If the source Godot editor is missing, the launcher installs the matching official version before copying. If it is unavailable, install or register that exact build in **Installs** first. The launcher does not substitute another version.
 
 The copy includes scenes, scripts, assets, and project settings. Generated Godot caches and the source Git repository are omitted. A new Git repository has no source history or remotes. C# assembly names and rendering settings are preserved.
 
-## Follow progress and recover
+The copy uses the launcher's default [launch arguments](../settings/launch-arguments.mdx) and [environment variables](../settings/environment-variables.mdx) without the source project's overrides or skipped defaults. [**Project Ports**](../settings/project-ports.mdx) starts in **Default** mode.
 
-Progress shows copying, selected Git setup, final project setup, selected GitHub publication, and opening Godot. The copied file count remains visible through the later stages. **Cancel** is available while copying can still be stopped safely.
+## Copy progress and recovery {#follow-progress-and-recover}
 
-The new project is added to **Projects** once local setup succeeds. If publishing fails, the local copy remains available. Follow the existing recovery options to retry or **Continue locally**; do not create another copy just to retry publication.
+Cancellation is limited to the file copy stage. After local setup, the new project appears in **Projects**. If the current filters exclude the copy, the launcher displays it until the filters change.
 
-After the copy's drawer and any result dialogs close, Godot Launcher scrolls to the new project and briefly highlights it. This works in every project view. If the current search or tag filters would hide the copy, it stays visible until you change those filters. Your saved filters and project order stay unchanged.
+If GitHub publication fails, retry from the recovery dialog or select **Continue locally**. Both options use the existing copy.
 
-If copying fails, review the error before trying again. Unsupported file links, nested Git repositories, submodules, or missing Git LFS asset content must be resolved first. If another application changed copied files during recovery, the launcher keeps those files and reports their locations for review.
+Resolve unsupported file links, nested Git repositories, submodules, or missing Git LFS asset content before retrying the copy. If another application changed copied files during recovery, the launcher keeps those files and reports their locations for review.

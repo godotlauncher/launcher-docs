@@ -14,14 +14,12 @@ tags:
 
 # Godot Launcher Community {#community}
 
-Use the Godot Launcher Discord to ask questions, share feedback, and discuss contributions with other users and contributors.
-
 <span id="why-join"></span>
 <span id="stay-connected"></span>
 
 ## Join the Discord Server
 
-[Join the Godot Launcher Discord](https://discord.gg/Ju9jkFJGvz) to get help using the launcher, discuss feature ideas, or share your setup and tips.
+The [Godot Launcher Discord](https://discord.gg/Ju9jkFJGvz) hosts discussions about project setup, feature proposals and contributions. In the launcher, select **Join Community** to open the invitation.
 
 ## How to Help
 

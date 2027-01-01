@@ -11,18 +11,16 @@ tags:
 
 # Godot Launcher Reference {#reference}
 
-Look up file formats, storage locations, and the meaning of project badges and update messages.
-
 ## Available references
 
-- [Custom Editor Manifest Format](./custom-editor-manifest.md)
-- [Storage Paths and Files](./storage-paths.md)
-- [Project Badges and Tooltips](../projects/project-badges.mdx)
-- [Godot Launcher Update States](./update-states.md)
+| Reference | Contents |
+| --- | --- |
+| [Custom Editor Manifest Format](./custom-editor-manifest.md) | JSON fields, supported platforms and example manifest |
+| [Storage Paths and Files](./storage-paths.md) | Default directories, local preferences and project metadata |
+| [Project Badges and Tooltips](../projects/project-badges.mdx) | Editor versions, repository status and launch options |
+| [Godot Launcher Update States](./update-states.md) | Update status, available actions and recovery |
 
 ## Workflow guides
-
-For setup and usage instructions, see:
 
 - [Install a Godot Editor](../editors/install-editor.mdx)
 - [Custom-Built Godot Editors](../editors/custom-editors.mdx)

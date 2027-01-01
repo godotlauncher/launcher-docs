@@ -45,6 +45,14 @@ const config: Config = {
       "@docusaurus/plugin-client-redirects",
       {
         redirects: [
+          // Earlier launchers request the patch or the full prerelease version.
+          {
+            from: [
+              "/release-notes/1.15.0",
+              "/release-notes/1.15.0-beta.1",
+            ],
+            to: "/release-notes/1.15/",
+          },
           {
             from: "/getting-started/launcher-settings",
             to: "/settings",
@@ -133,9 +141,14 @@ const config: Config = {
           path: "docs",
           routeBasePath: "/",
           sidebarPath: "./sidebars.ts",
-          includeCurrentVersion: false,
+          includeCurrentVersion: true,
           lastVersion: "1.14",
           versions: {
+            current: {
+              label: "1.15 (prerelease)",
+              path: "next",
+              banner: "unreleased",
+            },
             "1.14": {
               label: "1.14",
               banner: "none",
@@ -175,6 +188,9 @@ const config: Config = {
   ],
 
   themeConfig: {
+    docs: {
+      sidebar: { autoCollapseCategories: true },
+    },
     algolia: {
       appId: process.env.ALGOLIA_APP_ID ?? "",
       apiKey: process.env.ALGOLIA_API_KEY ?? "",

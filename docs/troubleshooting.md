@@ -14,8 +14,6 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Godot Launcher Troubleshooting {#troubleshooting}
 
-Find the symptom that matches your problem. Each section gives recovery steps and links to the relevant guide.
-
 ## Installation and startup
 
 ### Windows blocks or warns about the installer
@@ -40,7 +38,7 @@ See [Installation](./getting-started/installation.mdx) for the normal steps for 
 
 ### The editor list cannot refresh
 
-If a saved editor list is available, you can continue using it. Wait a few minutes, check your connection, then select **Refresh** again.
+If a saved editor list is available, you can continue using it. Check your connection, then select **Reload Release List** when it becomes available.
 
 <ThemedImage
   className="docs-media-frame"
@@ -72,7 +70,7 @@ the installation stops and partial files are removed.
   }}
 />
 
-1. Check your connection and select **Refresh** in the Install Editor drawer.
+1. Check your connection and select **Reload Release List** in **Install Godot Editor**.
 2. Select the same **Standard** or **.NET** download action again.
 3. If the error continues, update Godot Launcher to the latest release and try
    again later.
@@ -101,11 +99,11 @@ Removing a custom editor registration does not delete its files. See [Install a 
 
 ### An added project needs a Godot editor
 
-Choose an installed or downloadable editor from the import review. If you need to restore or register an editor first, choose **Add With Missing Editor**. The project is added, but **Edit in Godot** remains unavailable until its editor is available.
+Select an installed or downloadable editor during import. **Add With Missing Editor** registers the project but disables **Edit in Godot** until the required editor is available.
 
-To add projects without downloading editors, clear **Download missing editors** above the import list. This applies to all editor downloads in that import.
+Clear **Download missing editors** to defer all editor downloads for this import.
 
-If the editor download fails, the selected version stays saved. Select **Install required editor** on the project to retry. For a custom build, restore its location or [register the editor](./editors/custom-editors.mdx).
+If a download fails, the launcher retains the selected version. Select **Install required editor** to retry. For a custom build, restore its location or [register the editor](./editors/custom-editors.mdx).
 
 <ThemedImage
   className="docs-media-frame"
@@ -138,7 +136,7 @@ If output stops after **Reload Current Project** in Godot, close Godot and reope
 
 ### Open Terminal Here does not work
 
-Use **Open terminal settings** in the error message. Enable **Enable terminal for project folders** if it is off, then rescan or choose another available terminal. If the project folder is missing, restore it before retrying.
+Select **Open terminal settings** in the error message. Check **Enable terminal for project folders**, then rescan or choose an available terminal. If the project directory is missing, restore it before retrying.
 
 For an unsupported saved configuration, follow [Reset unsupported terminal settings](./settings/tools.mdx#reset-unsupported-terminal-settings).
 
@@ -154,7 +152,7 @@ See [Code Editor Settings](./settings/code-editors.mdx#use-a-custom-executable-p
 
 ### A selected code editor is unavailable when opening a project
 
-Godot can still open the project. Choose the result you want:
+The warning offers three ways to proceed when the configured editor is missing.
 
 <ThemedImage
   className="docs-media-frame"
@@ -171,39 +169,43 @@ Godot can still open the project. Choose the result you want:
 
 ### Could not open code editor
 
-If opening the project folder in its code editor fails, select **Open settings**
-in the warning. Check that the editor is enabled and installed, and that its
-executable path is correct in **Settings > Code Editors**. If the project folder is unavailable,
-restore its location or reconnect its drive before trying again.
+Select **Open settings** and check the installation, executable path and switch in **Settings > Code Editors**. If the project directory is unavailable, restore it or reconnect the drive.
 
-When [automatic opening](./settings/behavior.mdx#open-the-code-editor-alongside-godot)
-fails after Godot starts, Godot stays open. The launcher shows the warning even
-when you opened the project from the system tray or chose to hide the launcher
-after opening a project.
+A failure during [automatic opening](./settings/behavior.mdx#open-the-code-editor-alongside-godot) does not interrupt the running Godot editor. The warning also appears for launches from the system tray.
 
 ### Godot does not open scripts in the selected code editor
 
-Open **Project Settings > Code Editor**, select **Reset config**, then confirm with **Reset config**. This restores the project's code editor setup without changing the global Code Editor Settings.
+In **Project Settings > Code Editor**, select **Reset config** and confirm. This reapplies the project's configuration without changing global code editor preferences.
 
-If the launcher cannot read a managed `.vscode` file, it keeps the original as a timestamped `.bad` copy and creates a valid replacement. The warning lists the recovered files so you can compare or restore your custom content.
+When the launcher replaces an invalid configuration file in `.vscode`, it keeps the original as a timestamped `.bad` copy. The warning lists the backups so you can recover your changes.
 
 See [Visual Studio Code Setup](./tools/vscode-setup.md) or [VSCodium Setup](./tools/vscodium-setup.md) for the files each editor uses.
 
+### Code completion or debugging connects to another project
+
+Check **Project Settings > Code Editor > Project Ports**. When multiple projects use the same ports, select **Automatic** or assign distinct **Custom** ports. See [Resolve port conflicts](./settings/project-ports.mdx#resolve-port-conflicts) for launch warnings and conflicting command-line options.
+
+### Godot fails to start after a change to launch settings
+
+Disable the affected [argument](./projects/launch-arguments.mdx) or [environment variable](./projects/environment-variables.mdx) and check the inherited defaults. Disabling an override can restore a default. Select **Update**, then reopen the project from the launcher.
+
 ## Git
 
-### Git is not found
+### Git is unavailable {#git-is-not-found}
 
-Install Git, then open **Settings > Tools** and select **Rescan Git** beside Git. Confirm that its status changes to **Available**. See [Install Git for Godot Launcher](./tools/install-git.md) for installation steps.
+Open [**Settings > Tools**](./settings/tools.mdx#check-git) to check whether Git is missing, out of date, or reporting an unrecognised version. [Install or update Git](./tools/install-git.md), then select **Rescan Git**.
+
+If the warning persists, compare the version in **Tools** with the output of `git --version` in your terminal. If they differ, check that you updated the Git installation at the path shown in **Tools**.
 
 ### Git needs a name and email
 
-Select **Add Git identity** and enter the missing name or email, or select **Skip initial commit** to create the local project without a first commit. Skipping the commit also prevents GitHub publishing.
+Select **Add Git identity** and enter the missing name or email. If **Publish to GitHub** is off, you can instead select **Skip initial commit** to create the project locally and commit later.
 
 See [Choose a Git identity](./tools/using-git-with-godot-launcher.mdx#choose-a-git-identity) for where the identity is saved and how to configure it later.
 
 ### A new project is inside another Git repository
 
-Cancel the warning and choose a location outside the parent repository if you want a separate repository or want to publish the new project to GitHub.
+To initialise a separate repository or publish the project to GitHub, cancel creation and choose a directory outside the parent repository.
 
 If you continue at the current location, the launcher creates the project but skips Git initialisation, Git LFS setup, and GitHub publishing. See [Choose the project folder](./projects/create-project.mdx#choose-the-project-folder) for this warning.
 
@@ -211,7 +213,7 @@ If you continue at the current location, the launcher creates the project but sk
 
 - Confirm that **Initialize Git Repository** is enabled and that Git is available in **Settings > Tools**.
 - Use the connection action in the project form to connect GitHub, reconnect an unavailable installation, or approve updated publishing permissions without losing the form. You can also manage connections in **Settings > Connections**.
-- Complete the Git identity when the launcher asks. Publishing needs the initial commit and cannot continue after **Skip initial commit**.
+- Publishing requires an initial commit. Provide your Git name and email if prompted.
 - If Git LFS is selected, confirm that Git LFS remains available.
 
 You can turn off **Publish to GitHub** and create the project locally while resolving a connection or permission problem.
@@ -241,8 +243,7 @@ flow.
 
 ### Saving the choice fails
 
-The previous saved choice remains unchanged. Select the choice again and retry
-**Save choice**. Restarting will not apply a choice that could not be saved.
+The previous choice remains active. Reselect the storage option and retry **Save choice** before restarting.
 
 ### The saved choice does not take effect
 
@@ -266,7 +267,7 @@ session. Remove that flag and restart the launcher to use the saved choice.
 
 ### Remote import choices are disabled
 
-Open **Settings > Tools** and confirm that Git is available. **From this computer** and **Scan folder** remain available while the launcher checks Git or when Git cannot be found.
+Both remote import options are disabled until Git is **Available**. In **Projects > Add**, select **Check Git settings** to open [**Settings > Tools**](./settings/tools.mdx#check-git). You can still [add local projects](./projects/add-existing-project.mdx) without Git.
 
 ### No GitHub repositories are available
 
@@ -278,7 +279,7 @@ in **Settings > Connections**.
 
 ### The clone destination is rejected
 
-Choose a parent folder that the launcher can create or write to. The repository's destination folder must not already exist; choose a different parent folder if it does. The launcher does not overwrite an existing destination.
+Choose a parent folder that the launcher can create or write to. If the repository's destination folder already exists, choose a different parent folder.
 
 ### Submodule initialisation stops
 
@@ -304,7 +305,7 @@ This action is available only when no project from the clone was added. If delet
 
 Review the result shown for each project. For a conflicting name, return to the review and choose another name shown in Godot Launcher, or skip that project. A project whose folder is already registered must be skipped. The review does not rename `project.godot` or its folder.
 
-Select **Review and retry** to try failed projects again. Projects that were added successfully remain added. When at least one project was added, the launcher keeps the clone because the registered project depends on that folder.
+**Review and retry** preselects only the projects that failed to import. If you added any projects, the launcher keeps the clone because those projects use its files.
 
 See [Import a Godot Project from Git](./projects/import-repository.mdx) for the complete workflow.
 
@@ -334,8 +335,10 @@ The saved preference does not change. The launcher can use it again when a tray 
 - For Windows editor link or UAC problems, see [Windows editor links](./platform/windows-symlink.md#troubleshooting-godot-launcher-symlink-errors).
 - For winget package problems, see [Install Godot Launcher with winget](./platform/windows-winget.mdx#troubleshooting-tips).
 
-## Still need help?
+## Reporting a problem {#still-need-help}
 
 Use [Help & Support](./support/help-and-support.md) to report a reproducible bug, or ask the [community](./support/community.md). Include the Godot Launcher version, operating system, steps to reproduce the problem, and any relevant editor version or error message.
+
+To find the current Godot Launcher log, select **Help > Community and Support > Open log folder**.
 
 Before sharing logs, remove project names, local paths, usernames, and other personal information. Never share passwords, access tokens, or other credentials.

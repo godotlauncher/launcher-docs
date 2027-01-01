@@ -17,21 +17,14 @@ import ThemedImage from '@theme/ThemedImage';
 
 # VSCodium Setup for Godot
 
-[VSCodium](https://vscodium.com/) is supported by Godot Launcher. Select it for a project to open scripts in VSCodium when you launch Godot through Godot Launcher. The launcher also maintains the project's VSCodium workspace files.
-
-Godot Launcher does not install VSCodium or its extensions.
+Godot Launcher can configure [VSCodium](https://vscodium.com/) as the external script editor for a Godot project. The integration uses Open VSX for extension recommendations and supports GDScript and C#.
 
 ## Install VSCodium
 
-Install VSCodium separately by following the [official VSCodium installation guide](https://vscodium.com/install).
+1. [Install VSCodium](https://vscodium.com/install).
+2. In **Settings > Code Editors**, select **Rescan** on the **VSCodium** card and enable the editor.
 
-Then make it available in Godot Launcher:
-
-1. Open **Settings > Code Editors**.
-2. Find the **VSCodium** card and select **Rescan**.
-3. Keep the editor **Enabled** so you can choose it for projects.
-
-Select the star on its card to make VSCodium the default for new projects. See [Code Editor Settings](../settings/code-editors.mdx) for custom paths and launch arguments.
+Select the star to use VSCodium as the default for new projects. [Code Editor Settings](../settings/code-editors.mdx) covers custom executable paths and script navigation arguments.
 
 ## Choose VSCodium for a project
 
@@ -46,33 +39,28 @@ For a new project, select **VSCodium** from **Code Editor** in the **New Project
   }}
 />
 
-For an existing project:
+For existing projects, select **VSCodium** under **Project Settings > Code Editor** and select **Update**. The next time the launcher opens the project, Godot opens scripts in VSCodium.
 
-1. Select **Project settings** on the project card.
-2. Open the **Code Editor** tab.
-3. Choose **VSCodium**.
-4. Select **Update**.
-
-The next time you launch Godot through Godot Launcher, opening a script uses VSCodium. The launcher creates or updates the `.vscode` files described below.
-
-To stop using an external code editor, select **None** in the same tab and select **Update**. Existing `.vscode` files stay in place.
+To restore Godot's built-in script editor, select **None** and **Update**. This preserves existing `.vscode` files.
 
 ## Workspace files and extension recommendations
 
-Godot Launcher maintains these files under `.vscode`:
+The launcher configures the following files in the project's `.vscode` directory.
 
-- `settings.json` records the matching Godot editor path and related workspace defaults.
-- `extensions.json` recommends [Godot Tools](https://open-vsx.org/extension/geequlim/godot-tools) through Open VSX.
-- For a .NET project, `extensions.json` also recommends [DotRush](https://open-vsx.org/extension/nromanov/dotrush) for C# through Open VSX.
-- For a .NET project, `tasks.json` receives a VSCodium-specific build task and `launch.json` receives a VSCodium-specific attach configuration.
+| File | Configuration |
+| --- | --- |
+| `settings.json` | Path to the project's Godot executable and language server settings |
+| `extensions.json` | Recommendations for [Godot Tools](https://open-vsx.org/extension/geequlim/godot-tools) and, for .NET projects, [DotRush](https://open-vsx.org/extension/nromanov/dotrush) |
+| `launch.json` | GDScript launch profile and, for .NET projects, a C# attach configuration |
+| `tasks.json` | VSCodium build task for .NET projects |
 
-Selecting VSCodium adds extension recommendations; it does not install the extensions. Open the project folder in VSCodium and install the extensions you need from Open VSX.
+Install the recommended extensions from Open VSX in VSCodium. The launcher adds **GDScript: Launch** if the workspace lacks a compatible launch profile. [Project Ports](../settings/project-ports.mdx) can also add a separate profile for debugging through the running Godot editor.
 
-When updating workspace files, Godot Launcher preserves settings and entries it does not manage. Switching from Visual Studio Code replaces the entries managed for that editor, while keeping other valid recommendations, tasks, and launch configurations.
+Switching from Visual Studio Code replaces the entries managed for that editor. Other valid settings, recommendations, tasks and launch configurations are preserved.
 
 ## Imported projects
 
-After importing a project, choose VSCodium from **Project Settings > Code Editor** if it is not already selected. A `.vscode` folder can be used by several editors, so the launcher does not select VSCodium from that folder alone.
+Several editors share the `.vscode` directory. Its presence alone does not identify a VSCodium project. Check the selection in **Project Settings > Code Editor** after import.
 
 For editor detection and project setup recovery, see [Troubleshooting](../troubleshooting.md#code-editors).
 
@@ -80,4 +68,5 @@ For editor detection and project setup recovery, see [Troubleshooting](../troubl
 
 - [Code Editor Settings](../settings/code-editors.mdx)
 - [Project Settings](../projects/project-settings.mdx)
+- [Project Ports](../settings/project-ports.mdx)
 - [Visual Studio Code Setup for Godot](./vscode-setup.md)

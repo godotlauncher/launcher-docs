@@ -18,13 +18,13 @@ keywords:
 
 # Fix Godot Launcher Sandbox Errors on Linux {#running-godot-launcher-in-no-sandbox-mode-on-linux}
 
-If Godot Launcher stops during startup with an error mentioning `chrome-sandbox` or `SUID sandbox helper`, Chromium's sandbox may be unable to start. Run the launcher from a terminal to read the error before choosing a workaround.
+An error mentioning `chrome-sandbox` or `SUID sandbox helper` during Godot Launcher startup can indicate that Chromium failed to initialise its sandbox. Run the launcher from a terminal to obtain the full error message.
 
 ## Check the startup error {#when-should-i-use-no-sandbox}
 
 For a sandbox error, check your distribution's guidance for running Electron applications. If you use an AppImage, you can also try the [`.deb` or `.rpm` package](../getting-started/installation.mdx#linux) for your distribution.
 
-A FUSE error or a missing shared library is a different problem. Follow the [Linux installation instructions](../getting-started/installation.mdx#linux) or the dependency named in the error; disabling the sandbox does not install missing libraries.
+For FUSE errors or missing shared libraries, follow the [Linux installation instructions](../getting-started/installation.mdx#linux) and install the required dependencies. These errors are unrelated to the sandbox.
 
 ## Test without the sandbox {#how-to-run-godot-launcher-with-no-sandbox}
 
@@ -40,7 +40,7 @@ In a terminal, open the folder containing the AppImage and run:
 ./Godot_Launcher-x.y.z-linux_x64.AppImage --no-sandbox
 ```
 
-Replace `x.y.z` with the downloaded version. For an ARM64 download, replace `x64` with `arm64`. Use the actual filename if you renamed the download.
+Replace `x.y.z` with the downloaded version and `x64` with `arm64` for ARM64 builds.
 
 The option applies only to this run. Godot Launcher also accepts `--disable-sandbox` with the same effect.
 
@@ -52,11 +52,11 @@ Alternatively, set the variable for a single command:
 GODOT_LAUNCHER_DISABLE_SANDBOX=1 ./Godot_Launcher-x.y.z-linux_x64.AppImage
 ```
 
-This has the same effect as `--no-sandbox`. The assignment above applies only to that command; do not add it to your shell configuration as a routine startup setting.
+This assignment disables the sandbox for a single invocation. Do not add it to a shell startup file.
 
 ## If startup still fails {#troubleshooting}
 
-Check the new terminal output. If the error still mentions the sandbox, check the spelling of `--no-sandbox` and that the option follows the executable name. If the error changes, use that message to investigate the next cause.
+If the same error persists, verify that `--no-sandbox` follows the executable name. A different diagnostic may indicate an additional startup problem.
 
 <a id="summary"></a>
 

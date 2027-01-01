@@ -1,0 +1,63 @@
+---
+title: Project Ports
+sidebar_label: Project Ports
+slug: /settings/project-ports
+description: "Choose how Godot and your code editor connect for code completion and debugging in each project."
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+# Project Ports
+
+When several Godot projects run concurrently, the code editor can connect to the wrong instance of Godot. Godot Launcher can assign separate ports to each project.
+
+| Service | Purpose |
+| --- | --- |
+| **GDScript LSP** | Code completion and diagnostics in the code editor |
+| **Debug Adapter** | Debugging from the code editor, including breakpoints |
+| **Remote game debugger** | Communication between the running game and Godot's debugger |
+
+## Choose a mode for a project
+
+1. In **Projects**, open the project's settings and select **Code Editor**.
+2. Select an available [Visual Studio Code](../tools/vscode-setup.md) or [VSCodium](../tools/vscodium-setup.md) installation. If the Godot version has also changed, save it with **Update** first.
+3. Under **Project Ports**, select a **Mode**. For **Custom**, specify a port for each service.
+4. Select **Update**. The launcher applies the configuration on the next editor launch.
+
+<ThemedImage
+  className="docs-media-frame"
+  alt="Project Ports in the Code Editor tab with Default selected and all three services using Godot settings"
+  sources={{
+    light: '/img/screenshots/screen_projects_settings_code_editor_light.webp',
+    dark: '/img/screenshots/screen_projects_settings_code_editor_dark.webp',
+  }}
+/>
+
+| Mode | Port assignment |
+| --- | --- |
+| **Default** | Uses Godot's settings. This is the initial mode for all projects. |
+| **Automatic** | Assigns available language server and debug adapter ports on first launch and reuses them on subsequent launches. The remote game debugger uses Godot's **Network > Debug > Remote Port** setting. |
+| **Custom** | Uses a fixed port for each of the three services. |
+
+Custom ports must be distinct integers from `1` to `65535`. The launcher excludes `6008` for **GDScript LSP** because Godot Tools attempts to connect to `6005` first when configured for `6008`.
+
+On Linux, only **Default** is available while the project's Godot executable is a symbolic link. Open the project from Godot Launcher once to [repair links created by older versions](../editors/editor-settings.mdx).
+
+## Workspace files
+
+Even in **Default** mode, the launcher can update the language server settings in `.vscode/settings.json` and the **Godot: Debug via Editor (Launcher)** profile in `.vscode/launch.json`. If the project tracks these files in version control, review the changes before committing them.
+
+**Automatic** and **Custom** also configure the project's Godot editor settings. If prompted, close the project in Godot before changing ports and select **Continue launch**.
+
+## Resolve port conflicts
+
+| Conflict | Resolution |
+| --- | --- |
+| An automatic port is in use | Close the application using the port and select **Retry**. To reassign the port, close the project in Godot and select **Use a new port** when available. |
+| A custom port is in use | Select **Open project settings** and choose a free port. **Launch anyway** can connect the code editor to a different project or prevent code completion or debugging. |
+| A previous port is still in use after switching to **Default** | Close the application using that port and select **Retry**. |
+| Godot's editor settings file is missing | In **Code Editor**, select **Reset config** and confirm to create a new file, or choose **Default** and select **Update**. |
+| The language server uses a different host | Set its host to `127.0.0.1` in Godot or select **Default** to retain the current host. |
+| A [launch argument](../projects/launch-arguments.mdx) sets a managed port | Remove or skip `--lsp-port` or `--dap-port`. In **Custom** mode, also check `--debug-server`. To keep these arguments, select **Default**. |
+| The project overrides a port in Godot | **Use Default and Launch** saves **Default** mode and opens the project with Godot's settings. |
+| The code editor cannot synchronise ports in **Default** mode | Check the language server and debug adapter settings. **Launch Godot anyway** skips synchronisation for this launch only. |

@@ -15,12 +15,10 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Using Git With Godot Launcher
 
-Git keeps a history of changes to your project. Godot Launcher can set up a repository when you create a project or add Git later from **Project Settings**. First, [install Git](./install-git.md) and check that it is **Available** in **Settings > Tools**.
+You can create a project without Git. To use Godot Launcher's Git features, [install Git](./install-git.md) locally and check that it appears as **Available** in **Settings > Tools**.
 
-The result depends on when you add Git:
-
-- A **new project** gets `.gitignore` and `.gitattributes`. If you enable Git and create a standalone repository, it also gets a `main` branch and an initial commit, unless you choose to skip the commit.
-- An **existing project** gets an empty repository if it is not already inside a Git repository. Its project files are left unchanged and uncommitted.
+- For a **new project**, the launcher generates `.gitignore` and `.gitattributes`. Enabling Git for a standalone repository creates a `main` branch and an initial commit unless the commit is skipped.
+- For an **existing project** outside a repository, **Project Settings > Source Control > Initialize Git** creates an empty repository. Existing files remain unmodified and uncommitted.
 
 :::danger Godot 4.0 export credentials
 
@@ -78,7 +76,11 @@ This option applies only to a new, standalone repository. It does not configure 
 
 Use [Settings > Tools > Git](../settings/tools.mdx#manage-git-identities) to edit the global identity or save a project identity preset. With **Use automatically for new repositories** enabled, the preset becomes the new repository's local identity before the initial commit. Otherwise, you can review it during project creation.
 
-If no usable identity is available, select **Add Git identity**. Enter your **Name** and **Email**, choose where to save them and how to handle future projects, then select **Save and create project**. You can instead select **Skip initial commit** and commit the project later. See [Git troubleshooting](../troubleshooting.md#git) if the identity or commit cannot be saved.
+If no usable identity is available, select **Add Git identity**. Enter your **Name** and **Email**, choose an option under **For future projects**, then select **Save and create project**.
+
+If **Publish to GitHub** is off, you can instead select **Skip initial commit** to create the repository and commit later.
+
+See [Git troubleshooting](../troubleshooting.md#git) if the identity or commit cannot be saved.
 
 ## Understand the generated Git files
 
@@ -95,10 +97,7 @@ The generated `.gitattributes` treats detected text files as text and normalises
 
 ## Add Git to an existing project
 
-1. Open **Projects**.
-2. Select **Project settings** on the project card.
-3. Open **Source Control**.
-4. Select **Initialize Git**.
+In **Projects**, select **Project settings > Source Control > Initialize Git** on the project card.
 
 If the project is not already inside a Git work tree, this action creates an empty Git repository in the project folder. It does not add template files, change the branch name, or create a commit.
 

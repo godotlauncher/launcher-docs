@@ -1,0 +1,53 @@
+---
+title: Project Environment Variables
+sidebar_label: Project Environment Variables
+slug: /projects/environment-variables
+description: "Override or skip inherited environment variables and add values for one Godot project."
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+# Project Environment Variables
+
+Godot Launcher resolves each environment variable in order of precedence, from highest to lowest.
+
+1. An enabled project value.
+2. An enabled [default value](../settings/environment-variables.mdx) inherited by this project.
+3. The value in the launcher's environment.
+
+Skipping a default exposes the value inherited from the operating system, if present. A blank override explicitly sets an empty string.
+
+:::warning Values are stored as plain text
+
+The launcher stores project variables locally in `projects.json`. Do not enter passwords, access tokens or other secrets.
+
+:::
+
+## Choose the value for this project
+
+In **Projects**, open the project's settings and select **Environment Variables**. **Inherited variables** lists any enabled defaults.
+
+- **Override** copies the inherited value into the project. If the project already has a disabled variable with the same name, **Override** re-enables it with its previous value.
+- Disable the switch under **Inherited variables** to skip a default.
+- Select **Add variable** to define a project variable. Enter a unique **Name** and a single-line **Value**.
+
+Select **Update** and reopen the project from the launcher. An editor that is already running retains its original environment.
+
+<ThemedImage
+  className="docs-media-frame"
+  alt="Inherited DOTNET_ROOT variable with its Override button and switch in project settings"
+  sources={{
+    light: '/img/screenshots/screen_editor_environment_project_light.webp',
+    dark: '/img/screenshots/screen_editor_environment_project_dark.webp',
+  }}
+/>
+
+## Restore a value
+
+Disable or remove the project variable, enable its entry under **Inherited variables** and select **Update**.
+
+## Troubleshooting
+
+If a variable prevents saving, check the [naming restrictions](../settings/environment-variables.mdx#variable-names) and remove any line breaks from the value. On Windows, names that differ only in case are duplicates.
+
+On macOS, Godot may lose a configured value when it restarts itself. Close the editor and reopen the project from the launcher.

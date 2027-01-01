@@ -1,0 +1,40 @@
+---
+title: Default Launch Arguments
+sidebar_label: Default Launch Arguments
+slug: /settings/launch-arguments
+description: "Set the command-line options that projects inherit when you start the Godot editor."
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+# Default Launch Arguments
+
+Godot Launcher passes the enabled arguments to the Godot editor each time it opens a project. For example, `--language en` starts the editor in English regardless of the launcher's interface language.
+
+These arguments apply to new and existing projects. **Run project** starts the game without them.
+
+## Set defaults
+
+1. Open **Settings > Launch Arguments** and select **Add argument**.
+2. Enter the **Option** and **Value** separately, for example `--language` and `en`. Type `-` for suggestions or enter a custom option. Flags such as `--verbose` take no value.
+3. Use the arrows to set the argument order. Disable an argument to retain it for later use.
+4. Select **Save**.
+
+<ThemedImage
+  className="docs-media-frame"
+  alt="Default Godot arguments showing an enabled --language option with the value en"
+  sources={{
+    light: '/img/screenshots/screen_editor_arguments_defaults_light.webp',
+    dark: '/img/screenshots/screen_editor_arguments_defaults_dark.webp',
+  }}
+/>
+
+Remove options marked as managed or unsupported before saving. For example, the launcher sets `--path` from the project directory and provides a separate [**Windowed editor**](../projects/launch-godot-project-in-windowed-mode.md) setting for `--windowed`.
+
+The [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) lists the available options. Support depends on the Godot version and build.
+
+## Change arguments for one project
+
+<a id="add-a-project-argument"></a>
+
+Use [**Project Settings > Launch Arguments**](../projects/launch-arguments.mdx) to skip or override a default, or to add an option for a single project.

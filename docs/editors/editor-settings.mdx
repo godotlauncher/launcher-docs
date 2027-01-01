@@ -17,16 +17,15 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Godot Editor Settings per Project {#editor-settings-per-project}
 
-Godot Launcher keeps separate Godot editor settings for each project. Changes made for one project do not affect another.
+Godot Launcher uses a separate editor configuration for each project. For example, two projects can use the same Godot installation with different editor themes and external script editors.
 
-The [default command-line Godot and named aliases](./install-editor.mdx#use-godot-from-a-terminal)
-use the selected installation's normal editor preferences. To use the separate
-preferences for a project, open it from Godot Launcher. The project's own
-configuration applies in either case.
+The [`godot` command and named aliases](./install-editor.mdx#use-godot-from-a-terminal) use the preferences of the selected installation. Both launch methods read the game settings from `project.godot`.
+
+On Linux, symbolic links created by older versions of Godot Launcher can cause projects to share editor preferences. The next time you open the project from the launcher, it repairs links it recognises and keeps the project's settings. If a Godot 4 project has no settings file, the launcher copies the latest compatible shared settings it can find.
 
 ## Import or export Godot editor settings
 
-Use a project's more-actions menu in **Projects** to save or replace its Godot editor preferences.
+The import and export commands are in the project's more-actions menu in **Projects**.
 
 <ThemedImage
   className="docs-media-frame"
@@ -39,53 +38,47 @@ Use a project's more-actions menu in **Projects** to save or replace its Godot e
 
 ### Export settings
 
-1. Open the project's more-actions menu.
-2. Select **Export Editor Settings to File**.
-3. Choose a destination and save the file.
-
-The exported `.tres` file is a copy of that project's current editor settings.
+Select **Export Editor Settings to File** and choose a destination for the `.tres` file.
 
 ### Import settings
 
-Importing replaces the project's current editor settings. If a settings file already exists, Godot Launcher saves a timestamped `.bak` copy beside it before replacement.
+Importing replaces the current preferences. The launcher backs up the existing settings file in the same directory with a timestamp and a `.bak` extension.
 
-1. Close the project's Godot editor before replacing its settings.
-2. Open the project's more-actions menu and select **Import Editor Settings from File**.
-3. Select **Continue** in the confirmation.
-4. Choose the `.tres` settings file and open it.
-5. Open the project in Godot to use the imported preferences.
+1. Close the Godot editor for the destination project.
+2. Select **Import Editor Settings from File** from the project's more-actions menu.
+3. Select **Continue**, then open the `.tres` file.
+4. Reopen the project from the launcher.
 
 Importing does not change the project's saved Godot or code editor choice. If scripts no longer open in the selected code editor, [reapply its configuration](#reapply-code-editor-configuration).
 
-## Keep a selected code editor in sync
+## External script editors {#keep-a-selected-code-editor-in-sync}
 
-When you select Visual Studio Code or VSCodium in [Project Settings](../projects/project-settings.mdx#code-editor), Godot opens scripts in that editor. The launcher also updates the files needed for the project.
+The [**Code Editor** tab](../projects/project-settings.mdx#code-editor) determines which application opens scripts from Godot. When the Godot version changes, the launcher updates the project configuration for Visual Studio Code or VSCodium.
 
-Changing the Godot editor version updates this setup while keeping other supported settings.
-
-Choose **None** if you no longer want the project to use a code editor. Existing `.vscode` files stay in the project folder.
+Select **None** to use Godot's built-in script editor. Existing `.vscode` files remain in the project directory.
 
 ## Reapply code editor configuration
 
-If Godot stops opening scripts in the selected code editor:
+If Godot no longer opens scripts in the selected editor, open **Project Settings > Code Editor**, select **Reset config** and confirm.
 
-1. Open the project's **Project settings** and select **Code Editor**.
-2. Select **Reset config**.
-3. Confirm with **Reset config**.
+This restores the external script editor configuration and any supported build and debug profiles. Other Godot preferences and global [Code Editor Settings](../settings/code-editors.mdx) are unaffected. If the reset fails, check the [code editor installation](../troubleshooting.md#code-editors).
 
-The launcher reapplies the selected code editor's project setup, including its Godot script editor settings and supported build and debug files. It does not reset unrelated Godot preferences or change global [Code Editor Settings](../settings/code-editors.mdx). If the reset fails, check that the selected code editor is available; see [code editor troubleshooting](../troubleshooting.md#code-editors).
-
-## Where editor settings are stored
-
-Settings stay outside the project folder, under the configured editor install location:
+## Editor settings files {#where-editor-settings-are-stored}
 
 ```text
 <editor-install-location>/.editor_config/<project-editor-folder>/editor_data/
 ```
 
-Godot 4.3 and later use `editor_settings-<major.minor>.tres`; for example, Godot 4.4 and 4.4.1 use `editor_settings-4.4.tres`. Godot 4.0 to 4.2 use `editor_settings-4.tres`. See [Storage Paths and Files](../reference/storage-paths.md) for default locations.
+In **Projects**, open the project's folder menu and select **Open Editor Settings Folder**. The [editor install location](../reference/storage-paths.md#default-folders) defaults to `<home>/Godot/Editors`.
 
-[Export templates](./export-templates.mdx) are shared separately. Sharing templates does not share these editor preferences.
+| Godot version | Settings file |
+| --- | --- |
+| 4.0 to 4.2 | `editor_settings-4.tres` |
+| 4.3 and later | `editor_settings-<major.minor>.tres` |
+
+Patch releases use the same file. For example, Godot 4.4 and 4.4.1 both use `editor_settings-4.4.tres`.
+
+Projects can share [export templates](./export-templates.mdx) independently of their editor preferences.
 
 ## Related guides
 

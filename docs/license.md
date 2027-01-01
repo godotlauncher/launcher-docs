@@ -12,17 +12,11 @@ tags:
 
 # Godot Launcher Licence {#license}
 
-Godot Launcher is released under the [MIT License](https://opensource.org/licenses/MIT).
+Godot Launcher is distributed under the [MIT License](https://opensource.org/licenses/MIT). Copies and substantial portions of the software must include the copyright and permission notices.
 
-You are free to use, modify, and distribute the software, provided that you include the original license text in any distributions.
+The [Godot Launcher logo](https://github.com/godotlauncher/launcher/blob/main/LOGO_LICENSE.txt) has a separate licence, Creative Commons Attribution 4.0 International. For the website and documentation, refer to the licence files in the respective repositories.
 
-:::info Repository licences
-This applies to the main launcher as well as related repositories such as `launcher-website` and `launcher-docs`, unless stated otherwise.
-:::
-
-## Full Licence Text {#full-license-text}
-
-Read the full licence and the project licence page:
+## Full licence text {#full-license-text}
 
 - [View LICENSE.txt on GitHub](https://github.com/godotlauncher/launcher/blob/main/LICENSE.txt)
 - [Detailed License Page](https://godotlauncher.org/license/)

@@ -14,15 +14,11 @@ import ThemedImage from '@theme/ThemedImage';
 
 # Open the Godot Editor in Windowed Mode {#launch-a-godot-project-in-windowed-mode}
 
-Enable **Windowed editor** in Godot Launcher to start the Godot editor in windowed mode.
+The **Windowed editor** option in Godot Launcher passes `--windowed` to the Godot editor. The game's display settings are unaffected.
 
 ## Change the project setting
 
-1. Open **Projects**.
-2. Select the project's settings button.
-3. Open **Launch**.
-4. Enable or disable **Windowed editor**.
-5. Select **Update**.
+In **Projects**, open the project's settings, enable **Launch > Windowed editor** and select **Update**.
 
 <ThemedImage
   className="docs-media-frame"
@@ -33,13 +29,11 @@ Enable **Windowed editor** in Godot Launcher to start the Godot editor in window
   }}
 />
 
-The setting is saved for this project and applies the next time you open it from the main window or the system tray.
+The **Windowed** badge identifies projects with this option enabled. The setting applies on the next launch from the main window or system tray.
 
-The project card shows a **Windowed** status chip while the option is enabled.
+## Startup window state {#when-to-enable-it}
 
-## When to enable it
-
-Enable **Windowed editor** to request windowed mode for the Godot editor. Leave it off to use Godot's normal startup window state. Godot Launcher uses Godot's `--windowed` command-line option for this setting.
+Enable this option to start the editor in a window even if the previous session used full screen. When disabled, Godot determines the initial window state.
 
 ## Related guides
 

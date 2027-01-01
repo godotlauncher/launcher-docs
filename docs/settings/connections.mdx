@@ -65,8 +65,9 @@ See [Disconnecting and revoking access](../connections/github-connection-securit
 
 - **Reconnect required:** Select **Reconnect** and complete the browser flow with the same GitHub account.
 - **Unavailable:** Check that the GitHub App is still installed and has access to the repositories you need. Use **Manage repository access** where available to review the installation on GitHub.
-- **Updated permissions required:** Review the requested permissions on GitHub when prompted during import or publication. Import access may remain available while publishing is disabled.
 - **Secure storage unavailable:** Set up or unlock your system keyring, fully restart Godot Launcher, then try again. The launcher cannot save a connection without secure credential storage.
+
+If the launcher asks for permission to create repositories when you publish a project, review the GitHub App's permissions on GitHub. You can still import repositories the connection can read.
 
 ### Linux credential storage
 

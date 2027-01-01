@@ -22,15 +22,16 @@ In the update panel, **Read release notes** opens the notes for the offered vers
 | State | Meaning | User action |
 | --- | --- | --- |
 | Checking | The launcher is checking for a newer release. | No action required. |
-| Up to date | No newer version was found on the selected channel. | No action required. |
+| No updates available | No update is available for your computer on the selected channel. A newer release may require a newer operating system or still be rolling out. | No action required. |
 | Update available | A newer version is available for download. | Select **Download update** or **Skip this version**. |
 | Downloading | The download continues when the panel is closed. | Reopen **Update** to check progress. |
 | Ready to install | Installation requires a restart. | Select **Restart and install** in the panel or **Restart now** in Settings. Select **Later** to defer installation. |
-| Skipped | You skipped this version, so background checks do not prompt you about it. | Select **Check for updates** to offer it again, or **Unskip skipped update** to restore background reminders. |
 | Manual update required | The app cannot install the update on this rpm-ostree system. | Select **Download manually** in the panel or **Open download page** in Settings and install the package manually. |
 | Error | The update could not be checked, downloaded, or installed. | Open the sidebar panel to read the error. **Retry**, when available, repeats the failed check, download, or installation. If the failed operation is unknown, use **Check for updates** in Settings to start a new check. |
 
 Closing the panel, including selecting **Later**, does not skip the update or cancel a download. A downloaded update remains ready to install.
+
+When you select **Skip this version**, the status changes to **No updates available**. Background checks show the same message for that version. Select **Check for updates** to see it again if it is still available, or **Unskip skipped update** to restore background reminders.
 
 ## Stable and prerelease channels
 

@@ -36,7 +36,7 @@ Use an HTTPS URL for a public repository or a GitHub connection for repositories
 
 :::note Supported repository URLs
 
-Public imports require anonymous access over HTTPS. URLs containing credentials, queries, or fragments are not supported. SSH URLs, redirects, and destinations on a private network are also rejected. To import a private GitHub repository, use **From GitHub** below.
+The repository must allow anonymous HTTPS access. The launcher rejects URLs with credentials, queries or fragments, as well as SSH URLs, redirects and private network destinations. For private GitHub repositories, use **From GitHub**.
 
 :::
 
@@ -48,7 +48,7 @@ Public imports require anonymous access over HTTPS. URLs containing credentials,
 
 Search covers the repositories already loaded. Select **Load more** to search further results. Repositories already represented by a project in the launcher are disabled.
 
-If a repository is missing, select **Manage accounts and access** above the list. Reconnect, add an account, or update repository access, then return to the refreshed list.
+If a repository is missing, select **Manage accounts and access** to reconnect, add an account or update repository access. The list refreshes when you return.
 
 <ThemedImage
   className="docs-media-frame"
@@ -74,20 +74,17 @@ To stop an active clone, select **Cancel import**.
   }}
 />
 
-If cloning fails or is cancelled, the launcher removes any empty parent directories it created. A failure after cloning can leave the repository on disk. See [Recover a retained clone](#recover-a-retained-clone).
+If cloning fails or you cancel it, the launcher removes any empty parent folders it created. If the import stops after cloning, you can [recover the clone](#recover-a-retained-clone).
 
 ## Set the commit identity
 
 After cloning, the launcher uses your configured Git identity or asks you to choose one for future commits. Select **Add Git identity** to enter a name and email, or **Continue without identity** to set it up later. Importing does not create a commit.
 
-If saving an identity fails, the clone is kept and import can continue with a warning. See [Using Git With Godot Launcher](../tools/using-git-with-godot-launcher.mdx) for repository identities, global identities, and saved presets.
+If the launcher cannot save the identity, it keeps the clone and shows a warning. You can continue and [set up your Git identity](../tools/using-git-with-godot-launcher.mdx) later.
 
 ## Initialise public submodules
 
-For repositories with Git submodules, the launcher offers two import options.
-
-- **Initialise submodules** to download supported submodules, including nested ones, before reviewing projects.
-- **Continue without submodules** to use the files already present. Projects or dependencies inside uninitialised submodules may be missing.
+Select **Initialise submodules** to download supported submodules, including nested ones, before reviewing projects. If you select **Continue without submodules**, projects or dependencies may be missing.
 
 <ThemedImage
   className="docs-media-frame"
@@ -100,11 +97,11 @@ For repositories with Git submodules, the launcher offers two import options.
 
 :::warning Submodules require public HTTPS URLs
 
-Only anonymous public submodules with absolute HTTPS URLs are supported, including when the main repository comes from connected GitHub. Private submodules, relative or SSH URLs, redirects, and private network destinations stop initialisation. Continue without the remaining submodules, or open the clone folder and complete their setup with Git before adding the projects.
+Submodules must allow anonymous access over absolute HTTPS URLs, even for a connected GitHub repository. Private submodules, relative or SSH URLs, redirects and private network destinations stop initialisation.
 
 :::
 
-If initialisation fails, retry the operation or continue with the submodules already initialised. Cancelling at this stage preserves the [local clone](#recover-a-retained-clone).
+If initialisation fails, retry or continue with the submodules already initialised. Cancelling during initialisation keeps the [local clone](#recover-a-retained-clone), so you can open its folder and finish setup with Git before adding the projects.
 
 ## Choose Godot projects and editors
 
@@ -113,7 +110,7 @@ If initialisation fails, retry the operation or continue with the submodules alr
 3. Choose an installed or downloadable [Godot editor](./add-existing-project.mdx#choose-the-godot-editor) for each project. To keep a missing version without installing it now, select **Add With Missing Editor**.
 4. Keep [**Automatic detection**](./add-existing-project.mdx#choose-the-code-editor), choose a code editor, or select **None**.
 5. Optionally choose tags with each project's tag icon, or use **Tag selected** above the list to tag the checked projects together. See [Choose tags before adding a project](./project-tags.mdx#choose-tags-before-adding-a-project).
-6. Leave **Download missing editors** checked to start the selected editor downloads. Clear it to add projects without downloading any editors; installed editors are still used.
+6. To add projects without downloading editors, clear **Download missing editors**. The launcher keeps your editor choices and uses any installed versions you selected.
 7. Select **Add selected projects**.
 
 <ThemedImage
@@ -129,13 +126,13 @@ The launcher saves each project's display name and selected Godot editor in `.go
 
 With **Download missing editors** enabled, editor downloads continue in the background. Track progress in **Installs**. **Cancel editor download** is available until extraction starts.
 
-Failed or cancelled downloads preserve the project entry and editor selection. Select **Install required editor** to retry or see [editor selection troubleshooting](../troubleshooting.md#project-editor-selection).
+If a download fails or you cancel it, the project keeps its editor selection. Select **Install required editor** to retry or see [editor selection troubleshooting](../troubleshooting.md#project-editor-selection).
 
 The import summary lists added, renamed, skipped and failed projects. **Review and retry** reopens the full list with only the failed projects selected.
 
 ## Recover a retained clone
 
-The launcher retains the cloned repository if discovery fails, the scan finds no valid project or the review closes before import. To resume, [add the projects from the local directory](./add-existing-project.mdx).
+If the scan fails or finds no valid projects, the launcher keeps the clone. If you cancel the review, select **Keep clone and close**. To resume, [add the projects from disk](./add-existing-project.mdx).
 
 <ThemedImage
   className="docs-media-frame"
@@ -148,11 +145,11 @@ The launcher retains the cloned repository if discovery fails, the scan finds no
 
 :::danger Deleting a clone removes its files permanently
 
-**Delete clone and close** permanently removes the repository folder created by this import, including any files you added there. It does not move the folder to the Trash or Recycle Bin. Copy out any work you want to keep before using it.
+Before you select **Delete clone and close**, copy any work you want to keep to another folder. The launcher permanently deletes the entire clone, including files you added, without moving it to the Trash or Recycle Bin.
 
 :::
 
-**Delete clone and close** is available only if you added no projects from the clone. It also removes any empty parent directories created for the import.
+You can delete the clone only if you have added no projects from it. The launcher also removes any empty parent folders it created for the import.
 
 If deletion fails, select **Open clone folder** to check which files remain before trying again.
 

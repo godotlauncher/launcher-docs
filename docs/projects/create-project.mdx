@@ -54,6 +54,14 @@ If the launcher detects a Git repository containing the chosen folder, it asks b
 
 Choose an installed editor, including a [registered custom build](../editors/custom-editors.mdx), or select **Browse releases** to choose an official editor to download. Use **Stable** or **Pre-releases** and **Standard** or **.NET** to find the build you need.
 
+For new projects, the launcher sets defaults in `project.godot` based on the editor version, including prereleases.
+
+- From `4.6-dev2`, new projects use Jolt Physics for 3D.
+- From `4.6-dev5`, the default rendering driver on Windows is Direct3D 12.
+- From `4.7-beta1`, the window stretch mode is `canvas_items` and the aspect is `expand`.
+
+For custom builds, the launcher uses the declared base Godot version. Existing projects keep their settings.
+
 <ThemedImage
   className="docs-media-frame"
   alt="New Project editor picker browsing downloadable stable and pre-release Godot editors"
